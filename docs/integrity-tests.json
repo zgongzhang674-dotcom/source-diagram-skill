@@ -1,0 +1,55 @@
+{
+  "scope": "Synthetic functional checks only; not official cases or aesthetic grades",
+  "checks": [
+    {
+      "name": "category_value_and_legend_refresh",
+      "status": "passed",
+      "before_categories": 2,
+      "after_categories": 3,
+      "value_before": "18.00 µM",
+      "value_after": "30.50 µM"
+    },
+    {
+      "name": "fresh_export_positive_control",
+      "status": "passed",
+      "contract": "json_schema_checked"
+    },
+    {
+      "name": "export_replaced_after_validation",
+      "status": "passed",
+      "observed_rejection": [
+        "export-checks.json: pdf is missing or differs from the verified export"
+      ]
+    },
+    {
+      "name": "malformed_export_record_reports_failure",
+      "status": "passed"
+    },
+    {
+      "name": "manual_symbol_color_change",
+      "status": "passed",
+      "observed_rejection": "Data category symbol changed after binding: category-c"
+    },
+    {
+      "name": "manual_legend_label_change",
+      "status": "passed",
+      "observed_rejection": "Data legend changed after binding: legend-rescue-label"
+    },
+    {
+      "name": "missing_category_from_legend",
+      "status": "passed",
+      "observed_rejection": "Legend category set differs from the drawn table symbols"
+    },
+    {
+      "name": "uncertainty_and_condition_rendering",
+      "status": "passed",
+      "dashed": true,
+      "visible_condition": "under condition C"
+    },
+    {
+      "name": "omitted_source_condition",
+      "status": "passed",
+      "observed_rejection": "Source condition missing from visible labels: edge"
+    }
+  ]
+}

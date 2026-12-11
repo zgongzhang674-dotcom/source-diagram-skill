@@ -1,0 +1,20 @@
+{
+  "scope": "Synthetic behavior probe, not evidence for a real biological claim or official score diagnosis",
+  "observations": [
+    {
+      "case": "source_uncertainty",
+      "accepted": true,
+      "effective_edge_certainty": "supported"
+    },
+    {
+      "case": "omitted_entire_relationship",
+      "invalid_input_accepted": true,
+      "errors": []
+    },
+    {
+      "case": "source_condition_not_displayed",
+      "invalid_input_accepted": true,
+      "errors": []
+    }
+  ]
+}

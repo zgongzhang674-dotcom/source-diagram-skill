@@ -39,7 +39,9 @@ python -B "$SKILL_DIR/scripts/inspect_source.py" /input --out /app/work/inventor
 2. 在布局前保存 `source-facts.json`：实体名称、包含关系，以及
    `subject → predicate → object` 三元组，每项绑定具体来源位置。
    单独审阅此清单：方向、正负作用、时序与因果是否混淆，材料是否真的支持该关系。
-   否定、条件、物种/区室限制及冲突要保留。无法判定就明确标注不确定，不补造实体。
+   否定、条件、物种/区室限制及冲突要保留。条件相反时用并列状态面板及同位置实体；
+   不把两个状态压成同一条无条件关系。位点编号须核对物种，不能因蛋白同名直接迁移。
+   无法判定就明确标注不确定，不补造实体。
    同时建立 [覆盖清单](references/source-coverage.md)，逐项列出任务必须表达的实体、关系、
    条件与编辑要求。交付前反向检查遗漏；只验证已画出的边会漏掉“整条关系未画”的错误。
 3. 参考已有作品只借鉴布局、层次和视觉组织，不移入其科学事实。
@@ -71,7 +73,9 @@ python -B "$SKILL_DIR/examples/build_visual_examples.py" --out /app/work/visual-
 `sources/evidence/claims` 传给 `Scene.save`，它核验来源版本、证据定位以及箭头与声明的
 方向/类型一致性；不会替代科学审阅。最终同时保留 SVG 和生成脚本。
 复杂图中的包含关系可用 `Scene.contains` 绑定真实嵌套分组，数值/单位用 `Scene.table_text`
-直接读取表格；接口及边界见 [覆盖清单](references/source-coverage.md)。
+直接读取表格，分类和图例用 `TableEncoding` 从同一行映射。箭头的 `certainty`、
+`condition_labels` 应与独立 claim 的 `certainty/conditions` 一致；不能靠隐藏元数据
+保留图面丢失的条件。接口及可运行示例见 [覆盖清单](references/source-coverage.md)。
 
 ## 按任务选择实现
 
@@ -107,6 +111,7 @@ python -B "$SKILL_DIR/scripts/edit_svg.py" --source /input/original.svg --patch 
   `scene.py` /自由 SVG 的复杂路径不受该矩形几何检查完整覆盖，必须看真实渲染。
 - 打开实际 SVG/PNG 与 PDF 渲染，按目标印刷尺寸和放大局部各看一次。
   核对箭头端点、区室、文字和图例，并将图中关系逐一对回原材料。
+  逐条沿分支走到具体目标：两条分选支路必须分别抵达两个对象，不能只检查端点 ID。
   对编辑任务并排比较原图与新图，留意祖先变换/CSS 导致的间接变化。
 - 把**科学审阅**和**版面审阅**分两次进行：先忽略美观检查事实，再看层次、间距、
   线宽和小尺寸可读性。外观评分不能覆盖科学错误。
@@ -120,6 +125,8 @@ python -B "$SKILL_DIR/scripts/edit_svg.py" --source /input/original.svg --patch 
 ## 完成交付
 
 同时交付：可编辑源文件、实际所需导出件、来源/数据映射、修改记录、导出检查及审阅结果。
+源 SVG 或标签在导出后改动，必须重导出并重看受影响区域。导出检查绑定源文件和
+导出件哈希；`audit.py` 会拒绝源文件与已验证导出件不同步的完整交付。
 `figure.source.json` 可再次构建，原 SVG 编辑则提供 `original.svg` 与 `applied-patch.json`。
 来源放在输入路径时保留路径和哈希；有权复制且需要独立复现时一并携带相关源材料。
 

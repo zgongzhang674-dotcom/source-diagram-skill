@@ -1,0 +1,24 @@
+{
+  "scope": "Synthetic behavior probe, not evidence for a real biological claim or official score diagnosis",
+  "observations": [
+    {
+      "case": "source_uncertainty",
+      "accepted": true,
+      "effective_edge_certainty": "uncertain"
+    },
+    {
+      "case": "omitted_entire_relationship",
+      "invalid_input_accepted": false,
+      "errors": [
+        "Source claims were not drawn: activation-claim"
+      ]
+    },
+    {
+      "case": "source_condition_not_displayed",
+      "invalid_input_accepted": false,
+      "errors": [
+        "Claim activation-claim: source condition missing from its visible label/notes"
+      ]
+    }
+  ]
+}

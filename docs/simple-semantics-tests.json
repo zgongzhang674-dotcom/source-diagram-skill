@@ -1,0 +1,55 @@
+{
+  "scope": "Synthetic validation tests; fixture edits test the source contract, not primary biological evidence",
+  "checks": [
+    {
+      "name": "valid_condition_and_uncertainty",
+      "status": "passed",
+      "observed_errors": []
+    },
+    {
+      "name": "cannot_upgrade_source_certainty",
+      "status": "passed",
+      "observed_errors": [
+        "Edge a-activates-b: certainty disagrees with source claim activation-claim"
+      ]
+    },
+    {
+      "name": "cannot_drop_source_condition",
+      "status": "passed",
+      "observed_errors": [
+        "Claim activation-claim: source condition missing from its visible label/notes"
+      ]
+    },
+    {
+      "name": "cannot_drop_entire_claim",
+      "status": "passed",
+      "observed_errors": [
+        "Source claims were not drawn: activation-claim"
+      ]
+    },
+    {
+      "name": "explicit_out_of_scope_omission",
+      "status": "passed",
+      "observed_errors": []
+    },
+    {
+      "name": "cannot_render_and_omit_same_claim",
+      "status": "passed",
+      "observed_errors": [
+        "A source claim cannot be both rendered and omitted"
+      ]
+    },
+    {
+      "name": "scientific_condition_cannot_be_editorial",
+      "status": "passed",
+      "observed_errors": [
+        "Note 1: a claim condition is scientific, not presentation-only"
+      ]
+    },
+    {
+      "name": "actual_uncertain_condition_export",
+      "status": "passed",
+      "artifact": "rendered/figure.svg"
+    }
+  ]
+}

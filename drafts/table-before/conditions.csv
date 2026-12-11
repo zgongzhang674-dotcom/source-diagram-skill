@@ -1,0 +1,4 @@
+id,category,value,unit
+a,reference,12.00,µM
+b,perturbed,24.00,µM
+c,perturbed,18.00,µM

@@ -11,6 +11,17 @@ python -B /skills/weekly-skill/examples/build_visual_examples.py --out /app/work
 实际执行后仍需查看 PNG 和 PDF，不能以成功生成文件代替视觉检查。
 `run_example.py` 是下面的最小关系/编辑回归例，不代表论文图的视觉目标。
 
+`build_table_example.py` 展示复杂 SVG 中的数值、分类符号及图例同步：
+
+```bash
+python -B /skills/weekly-skill/examples/build_table_example.py --out /app/work/table-before
+python -B /skills/weekly-skill/examples/build_table_example.py --out /app/work/table-after --updated
+```
+
+更新版 Condition C 从 18.00 µM / Perturbed 改成 30.50 µM / Rescue，方形变成菱形，
+图例同步新增 Rescue。全部为合成接口数据，三组图元外观相同，不暗示处理效果。
+每个输出目录保留输入 CSV、来源清单、SVG 及 PDF/PNG 导出检查。
+
 ## 最小示例：仅为合成数据
 
 本例包含不存在于真实生物学中的 A/B/C 实体和 12/24 µM 示例值。

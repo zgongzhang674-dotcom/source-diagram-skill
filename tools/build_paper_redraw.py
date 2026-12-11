@@ -120,8 +120,8 @@ def main():
         x=464+i*22
         s.path(f"antibody-{i}",f"M {x} 580 V 567 M {x} 567 l -6 -7 M {x} 567 l 6 -7",P["blue"],sw=2,parent=g)
     for i,color in enumerate(["#BAD1E3",P["blue"]]):
-        cell(s,f"protein-bin-{i}",644+i*69,610,23,color,g)
-    s.path("protein-sort-path","M 531 611 H 595 M 595 611 L 620 591 M 595 611 L 620 630",P["ink"],sw=1.5,parent=g)
+        cell(s,f"protein-bin-{i}",681,580+i*62,20,color,g)
+    s.path("protein-sort-path","M 531 611 H 595 M 595 611 L 652 580 M 595 611 L 652 642",P["ink"],sw=1.5,parent=g)
     s.text("protein-title","Antibody-based sorting",606,682,size=18,weight="bold",anchor="middle")
     s.text("protein-note","Protein-associated signal",606,708,size=16,color=P["muted"],anchor="middle")
     g=s.group("rna-sort")
@@ -130,8 +130,8 @@ def main():
         xx=866+i*14
         s.path(f"rna-signal-{i}",f"M {xx} 595 q -3 4 0 8 t 0 8",P["violet"],sw=1.8,parent=g)
         s.ellipse(f"probe-{i}",xx+2,601,2.4,2.4,fill=P["orange"],parent=g)
-    for i,color in enumerate(["#CFC4DF",P["violet"]]):cell(s,f"rna-bin-{i}",1039+i*65,610,23,color,g)
-    s.path("rna-sort-path","M 924 611 H 987 M 987 611 L 1010 591 M 987 611 L 1010 630",P["ink"],sw=1.5,parent=g)
+    for i,color in enumerate(["#CFC4DF",P["violet"]]):cell(s,f"rna-bin-{i}",1077,580+i*62,20,color,g)
+    s.path("rna-sort-path","M 924 611 H 987 M 987 611 L 1048 580 M 987 611 L 1048 642",P["ink"],sw=1.5,parent=g)
     s.text("rna-title","FlowFISH sorting",997,682,size=18,weight="bold",anchor="middle")
     s.text("rna-note","RNA-associated signal",997,708,size=16,color=P["muted"],anchor="middle")
     s.path("footer-rule","M 26 735 H 1174","#C9D5DB",sw=1)

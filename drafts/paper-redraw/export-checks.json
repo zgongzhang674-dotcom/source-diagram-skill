@@ -1,0 +1,89 @@
+{
+  "requested_dpi": 300,
+  "requested_formats": [
+    "pdf",
+    "png"
+  ],
+  "source": {
+    "path": "figure.svg",
+    "sha256": "847c883cbad1a463c13ac5535b03cf0d47a78ed6dece230c020fb7107184f48c"
+  },
+  "exports": {
+    "pdf": {
+      "status": "ok",
+      "backend": "CairoSVG",
+      "errors": [],
+      "path": "figure.pdf",
+      "bytes": 29490,
+      "sha256": "5d24e36ad31daaf010cac4d2d20c2b894297f3d35a5cce010c757205da05aaa4"
+    },
+    "png": {
+      "status": "ok",
+      "backend": "CairoSVG",
+      "errors": [],
+      "path": "figure.png",
+      "bytes": 351635,
+      "sha256": "acec4a534396e7953b178d6b0155f461c82e2f9109a46b9f4475f9c782d953f8"
+    }
+  },
+  "checks": {
+    "font_discovery": {
+      "requested_attributes": [
+        "DejaVu Sans, Noto Sans CJK SC, sans-serif"
+      ],
+      "scope": "SVG attributes only; inspect CSS, spans and rendered glyphs separately",
+      "resolved": {
+        "DejaVu Sans, Noto Sans CJK SC, sans-serif": "DejaVu Sans"
+      }
+    },
+    "renderer_selection": {
+      "complex_text_detected": false,
+      "preference": "CairoSVG, Inkscape, librsvg",
+      "reason": "Simple explicit-position text"
+    },
+    "png": {
+      "readable": true,
+      "size_px": [
+        2126,
+        1424
+      ],
+      "mode": "RGBA",
+      "dpi_metadata": 300,
+      "matches_expected_dimensions": true
+    },
+    "pdf": {
+      "readable": true,
+      "pages": 1,
+      "page_sizes_mm": [
+        [
+          180.0,
+          120.6
+        ]
+      ],
+      "text_extractable": true,
+      "matches_expected_dimensions": true
+    },
+    "fonts": {
+      "count": 2,
+      "all_embedded": true,
+      "note": "No font rows can mean outlined text; that is not proof of editable text"
+    },
+    "color": {
+      "mode": "SVG/RGB workflow",
+      "icc_profile_verified": false,
+      "note": "No CMYK/ICC or journal-specific compliance is claimed without a separate target-specific check"
+    }
+  },
+  "expected_size_mm": [
+    180.0,
+    120.6
+  ],
+  "expected_size_px": [
+    2126,
+    1424
+  ],
+  "size_basis": "declared SVG lengths; unitless/px lengths use 96 CSS pixels per inch",
+  "limitations": [],
+  "visual_review": "pending",
+  "status": "ok"
+}

@@ -4,13 +4,13 @@
     {
       "name": "source_versions_and_evidence",
       "status": "passed",
-      "seconds": 0.4414,
+      "seconds": 0.1706,
       "detail": "Valid source accepted; missing source, stale version and nonexistent excerpt rejected"
     },
     {
       "name": "scientific_claim_binding_and_boundary",
       "status": "passed",
-      "seconds": 0.3058,
+      "seconds": 0.2043,
       "detail": {
         "caught": [
           "edge reversal",
@@ -23,7 +23,7 @@
     {
       "name": "exact_table_refresh_and_legend",
       "status": "passed",
-      "seconds": 3.0385,
+      "seconds": 2.1303,
       "detail": {
         "new_value": "Treated\n30.50 µM",
         "precision_and_unit_preserved": true,
@@ -36,7 +36,7 @@
     {
       "name": "controlled_geometry_component_comparison",
       "status": "passed",
-      "seconds": 1.8567,
+      "seconds": 1.3246,
       "detail": {
         "fixtures": 4,
         "scope": "Controlled deterministic-component ablation, not full PaperViz/AutoIllustrate/Agent comparison"
@@ -45,7 +45,7 @@
     {
       "name": "chinese_greek_units_and_css_pixel_size",
       "status": "passed",
-      "seconds": 1.0273,
+      "seconds": 0.7056,
       "detail": {
         "pdf_mm": [
           [
@@ -67,7 +67,7 @@
     {
       "name": "original_preservation_and_simultaneous_label_swap",
       "status": "passed",
-      "seconds": 1.596,
+      "seconds": 0.9621,
       "detail": {
         "byte_preserved": true,
         "label_swap_correct": true,
@@ -78,44 +78,44 @@
     {
       "name": "unsafe_edits_rejected_and_idless_selector",
       "status": "passed",
-      "seconds": 1.315,
+      "seconds": 1.1877,
       "detail": "Stale, ambiguous and span-flattening edits rejected; unique idless selector works; originals remain intact"
     },
     {
       "name": "honest_missing_backend_fallback",
       "status": "passed",
-      "seconds": 0.0445,
+      "seconds": 0.0618,
       "detail": "Unavailable backends reported partial; older PNG/PDF not reused for TIFF/EPS"
     },
     {
       "name": "original_contract_and_review_gate",
       "status": "passed",
-      "seconds": 0.8458,
+      "seconds": 0.966,
       "detail": "Original contract fields enforced; completion rejected when actual review unavailable"
     },
     {
       "name": "text_package_limits_and_upstream_integrity",
       "status": "passed",
-      "seconds": 0.5841,
+      "seconds": 0.4688,
       "detail": {
-        "files": 34,
-        "bytes": 324818,
+        "files": 36,
+        "bytes": 345267,
         "unmodified_upstream_hash": "4733b8a5f3ef16beea5a42f4db1b224d7c5dda036e4cbd2cd90882c6bac27402"
       }
     },
     {
       "name": "three_repeated_actual_exports",
       "status": "passed",
-      "seconds": 4.5578,
+      "seconds": 3.3192,
       "detail": {
         "repeats": 3,
         "svg_identical": true,
         "seconds": [
-          1.462136815000008,
-          1.610019790000024,
-          1.45262969099997
+          1.2850641880000921,
+          0.9579404440000872,
+          1.056834808000076
         ],
-        "median_seconds": 1.462136815000008,
+        "median_seconds": 1.056834808000076,
         "formats": [
           "SVG",
           "PDF",
@@ -128,7 +128,7 @@
     {
       "name": "four_af_arc_glyphs_and_real_eps_render",
       "status": "passed",
-      "seconds": 1.6167,
+      "seconds": 1.1256,
       "detail": {
         "types": [
           "positive_influence",
@@ -158,8 +158,8 @@
         ]
       },
       "median_seconds": {
-        "without_reused_geometry": 0.07405664300006265,
-        "with_reused_geometry": 0.06873805199995786
+        "without_reused_geometry": 0.050563597000063965,
+        "with_reused_geometry": 0.054675152999948295
       }
     },
     {
@@ -178,8 +178,8 @@
         ]
       },
       "median_seconds": {
-        "without_reused_geometry": 0.07312313799991443,
-        "with_reused_geometry": 0.0802287270000761
+        "without_reused_geometry": 0.0445892749999075,
+        "with_reused_geometry": 0.058205789999988156
       }
     },
     {
@@ -198,8 +198,8 @@
         ]
       },
       "median_seconds": {
-        "without_reused_geometry": 0.08161289899999247,
-        "with_reused_geometry": 0.08305414500000552
+        "without_reused_geometry": 0.0655806949999942,
+        "with_reused_geometry": 0.05956205100005718
       }
     },
     {
@@ -218,8 +218,8 @@
         ]
       },
       "median_seconds": {
-        "without_reused_geometry": 0.065481243000022,
-        "with_reused_geometry": 0.0607681250000951
+        "without_reused_geometry": 0.04860777900000812,
+        "with_reused_geometry": 0.051610348999929556
       }
     }
   ],

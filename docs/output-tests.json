@@ -1,0 +1,72 @@
+{
+  "scope": "Actual local exports and a synthetic requested edit; no aesthetic score or official-case claim.",
+  "checks": [
+    {
+      "name": "conditional-mechanism",
+      "status": "passed",
+      "width_mm": 180.0,
+      "height_mm": 114.0,
+      "min_font_pt": 6.8,
+      "text_spans": 84,
+      "span_overlaps": [],
+      "embedded_rasters": 0,
+      "svg_sha256": "6ca637fef8655a74e5bce31b7352e7bb6bcebff7c6a21bc1ea7657cd99006281"
+    },
+    {
+      "name": "crispri-workflow",
+      "status": "passed",
+      "width_mm": 180.0,
+      "height_mm": 120.6,
+      "min_font_pt": 6.8,
+      "text_spans": 100,
+      "span_overlaps": [],
+      "embedded_rasters": 0,
+      "svg_sha256": "847c883cbad1a463c13ac5535b03cf0d47a78ed6dece230c020fb7107184f48c"
+    },
+    {
+      "name": "table-before",
+      "status": "passed",
+      "width_mm": 180.0,
+      "height_mm": 81.0,
+      "min_font_pt": 8.16,
+      "text_spans": 30,
+      "span_overlaps": [],
+      "embedded_rasters": 0,
+      "svg_sha256": "d2c9c85010364a9bc0a18a64e9e8b2e774454cda523f80f78b803a22a2e2c74f"
+    },
+    {
+      "name": "table-after",
+      "status": "passed",
+      "width_mm": 180.0,
+      "height_mm": 81.0,
+      "min_font_pt": 8.16,
+      "text_spans": 31,
+      "span_overlaps": [],
+      "embedded_rasters": 0,
+      "svg_sha256": "8d7018b79c568c85d759959878599906b5c95acb4e5da130ef00c3237392885d"
+    },
+    {
+      "name": "complex_edit_pixel_preservation",
+      "status": "passed",
+      "changed_pixel_bbox": [
+        646,
+        499,
+        786,
+        522
+      ],
+      "allowed_label_box": [
+        620,
+        473,
+        806,
+        548
+      ],
+      "changed_pixels_outside_label_box": 0
+    },
+    {
+      "name": "submission_text_resource_limits",
+      "status": "passed",
+      "file_count": 36,
+      "total_bytes": 345855
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "reviewer_type": "agent",
+  "source_relationship_review": "passed",
+  "rendered_preview_review": "passed",
+  "human_review": "not_performed",
+  "preview_files": [
+    "figure.png",
+    "figure-pdf-preview-1.png"
+  ],
+  "source_svg_sha256": "d2c9c85010364a9bc0a18a64e9e8b2e774454cda523f80f78b803a22a2e2c74f",
+  "findings": [
+    "Invented fixture values read directly from the included CSV; source precision and µM preserved.",
+    "Before/after real previews compared: C changes from 18.00 µM and square Perturbed to 30.50 µM and diamond Rescue.",
+    "The used-category legend changes from two to three entries; identical organoid shapes do not assert a treatment effect."
+  ],
+  "limitations": [
+    "Synthetic binding demonstration; no experimental measurements or inferred effect."
+  ]
+}

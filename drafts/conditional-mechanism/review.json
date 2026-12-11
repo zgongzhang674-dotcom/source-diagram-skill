@@ -1,0 +1,22 @@
+{
+  "reviewer_type": "agent",
+  "source_relationship_review": "passed",
+  "rendered_preview_review": "passed",
+  "human_review": "not_performed",
+  "preview_files": [
+    "figure.png",
+    "figure-pdf-preview-1.png"
+  ],
+  "source_svg_sha256": "6ca637fef8655a74e5bce31b7352e7bb6bcebff7c6a21bc1ea7657cd99006281",
+  "findings": [
+    "Actual primary Fig.8 and related Discussion/Results inspected; the source notes are identified paraphrases.",
+    "Two conditions stay separate; negative/positive endpoints, phosphosite positions and AMPK association checked.",
+    "Fourteen required entities, five regulatory/binding claims and seven group memberships are present.",
+    "The initial overlapping site labels and paths crossing Active were corrected and re-rendered.",
+    "Final SVG-rendered PNG, PDF-rendered preview and 96 dpi preview inspected; native text and vector paths retained."
+  ],
+  "limitations": [
+    "Historical paper-specific model using mouse residue numbering; not a comprehensive current human pathway.",
+    "TSC/Rheb details summarized and other nutrient responses excluded. No expert or user approval claimed."
+  ]
+}

@@ -297,6 +297,9 @@ def export_svg(svg_path, out_dir, dpi=300, formats=("pdf", "png")):
     """Export through installed backends; preserve successful outputs and diagnostics."""
     svg_path, out_dir = Path(svg_path), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    source_hash = digest(svg_path)
+    source_path = svg_path.resolve()
+    source_ref = str(source_path.relative_to(out_dir.resolve())) if source_path.is_relative_to(out_dir.resolve()) else str(source_path)
     svg_root = parse_svg(svg_path).getroot()
     width_mm, height_mm, size_provenance = svg_size_mm(svg_root)
     expected_px = [round(width_mm / 25.4 * dpi), round(height_mm / 25.4 * dpi)]
@@ -304,7 +307,8 @@ def export_svg(svg_path, out_dir, dpi=300, formats=("pdf", "png")):
         raise ValueError("Requested raster dimensions are empty or exceed 100 megapixels; choose a suitable target")
     if not 36 <= dpi <= 2400:
         raise ValueError("DPI must be between 36 and 2400")
-    result = {"requested_dpi": dpi, "exports": {}, "checks": {},
+    result = {"requested_dpi": dpi, "requested_formats": list(formats),
+              "source": {"path": source_ref, "sha256": source_hash}, "exports": {}, "checks": {},
               "expected_size_mm": [width_mm, height_mm], "expected_size_px": expected_px,
               "size_basis": size_provenance, "limitations": [], "visual_review": "pending"}
     families = sorted({e.get("font-family") for e in svg_root.iter() if e.get("font-family")})
@@ -471,4 +475,7 @@ def export_svg(svg_path, out_dir, dpi=300, formats=("pdf", "png")):
         result["limitations"].append("Actual export size mismatch: " + ", ".join(failures))
     result["status"] = "ok" if not failures and all(result["exports"].get(f, {}).get("status") == "ok"
                                                    for f in formats) else "partial"
+    if digest(svg_path) != source_hash:
+        result["status"] = "partial"
+        result["limitations"].append("SVG changed during export; regenerate all outputs from the final source")
     return result

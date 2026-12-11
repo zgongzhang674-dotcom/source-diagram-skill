@@ -52,6 +52,15 @@ binding、bidirectional、unknown；另有 AF 弧 positive_influence、negative_
 unknown_influence、necessary_stimulation。语义选择见 scientific-review.md。
 `via: [[x,y], ...]` 给出折线路由点；`label`、`label_x`、`label_y` 设置关系文字。
 非支持状态可以设置 certainty 为 inferred/uncertain/conflicted；不确定边为虚线。
+边的 certainty 从独立 claim 派生；显式写成不同强度会报错，避免把来源的不确定关系
+画成确定实线。所有 claim 都须绘出；范围外内容用 `omitted_claims: {"claim-id":"原因"}`
+披露，不能同时声明已画和省略。明确省略仍需符合用户任务范围，不代表完整交付。
+
+有条件的 claim 写 `conditions: ["under condition C"]`。把条件放进对应边的 `label`，
+或添加有证据的注释，例如：
+`{"x":8,"y":92,"text":"under condition C","claims":["claim-id"],"evidence":["e1"]}`。
+含条件的注释不能标为 `presentation_only`。复杂条件对照优先用 `Scene` 并列状态图，
+避免把冗长条件挤进简单关系图。
 冲突边必须为 unknown，或回到来源消解冲突，不能确定地画出某一方。
 
 ## 表格驱动显示

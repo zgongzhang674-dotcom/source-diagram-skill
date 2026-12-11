@@ -1,0 +1,230 @@
+{
+  "scope": "Selected 2011 mouse-residue model; TSC/Rheb detail and other nutrient responses excluded.",
+  "entities": [
+    {
+      "id": "high-ampk",
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "id": "high-mtor",
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "id": "high-ulk",
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "id": "low-ampk",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "low-mtor",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "low-ulk",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "bound-ampk",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "autophagy",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "high-atg13",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "high-fip200",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "low-atg13",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "low-fip200",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "high-complex",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "low-complex",
+      "evidence": [
+        "e5"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "c-high",
+      "subject": "high-mtor",
+      "object": "high-ulk",
+      "predicate": "inhibition",
+      "evidence": [
+        "e3",
+        "e2"
+      ],
+      "conditions": [
+        "Glucose sufficient",
+        "Mouse Ulk1 numbering"
+      ]
+    },
+    {
+      "id": "c-low-mtor",
+      "subject": "low-ampk",
+      "object": "low-mtor",
+      "predicate": "inhibition",
+      "evidence": [
+        "e4",
+        "e2"
+      ],
+      "conditions": [
+        "Glucose starved",
+        "Mouse Ulk1 numbering"
+      ]
+    },
+    {
+      "id": "c-low-ulk",
+      "subject": "low-ampk",
+      "object": "low-ulk",
+      "predicate": "activation",
+      "evidence": [
+        "e4",
+        "e2"
+      ],
+      "conditions": [
+        "Glucose starved",
+        "Mouse Ulk1 numbering"
+      ]
+    },
+    {
+      "id": "c-binding",
+      "subject": "bound-ampk",
+      "object": "low-ulk",
+      "predicate": "binding",
+      "evidence": [
+        "e4",
+        "e2"
+      ],
+      "conditions": [
+        "Glucose starved",
+        "Mouse Ulk1 numbering"
+      ]
+    },
+    {
+      "id": "c-autophagy",
+      "subject": "low-ulk",
+      "object": "autophagy",
+      "predicate": "activation",
+      "evidence": [
+        "e4",
+        "e2"
+      ],
+      "conditions": [
+        "Glucose starved",
+        "Mouse Ulk1 numbering"
+      ]
+    },
+    {
+      "id": "member-high-ulk",
+      "subject": "high-complex",
+      "predicate": "contains",
+      "object": "high-ulk",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "member-high-atg13",
+      "subject": "high-complex",
+      "predicate": "contains",
+      "object": "high-atg13",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "member-high-fip200",
+      "subject": "high-complex",
+      "predicate": "contains",
+      "object": "high-fip200",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "member-low-ulk",
+      "subject": "low-complex",
+      "predicate": "contains",
+      "object": "low-ulk",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "member-low-atg13",
+      "subject": "low-complex",
+      "predicate": "contains",
+      "object": "low-atg13",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "member-low-fip200",
+      "subject": "low-complex",
+      "predicate": "contains",
+      "object": "low-fip200",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "member-bound-ampk",
+      "subject": "low-complex",
+      "predicate": "contains",
+      "object": "bound-ampk",
+      "evidence": [
+        "e5"
+      ]
+    }
+  ],
+  "conditions": [
+    "glucose sufficient / starved in separate panels",
+    "mouse Ulk1 residue numbering",
+    "Ser777 human limitation"
+  ],
+  "review": "All selected entities, membership groups, five connectors and source conditions checked against the viewed paper and actual PNG/PDF. Not an exhaustive pathway."
+}

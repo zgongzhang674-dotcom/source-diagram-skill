@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
-from common import SVG, INK, XLINK, parse_svg, svg_ids, save_json, digest, check_evidence, read_table
+from common import SVG, INK, XLINK, parse_svg, svg_ids, save_json, digest, check_evidence, read_table, semantic_hash, normalized
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets/bioicons"
 PALETTE = {"ink": "#24343F", "muted": "#617481", "line": "#8B9BA5",
@@ -25,6 +25,7 @@ class Scene:
         self.width, self.height, self.width_mm = width, height, width_mm
         self.ids, self.assets, self.links, self.label_records = set(), [], [], []
         self.containments, self.data_bindings = [], []
+        self.category_encodings = []
         self.root = ET.Element(f"{{{SVG}}}svg", {"version": "1.1", "width": f"{width_mm}mm",
             "height": f"{width_mm * height / width:g}mm", "viewBox": f"0 0 {width} {height}"})
         ET.SubElement(self.root, f"{{{SVG}}}title").text = title
@@ -93,6 +94,8 @@ class Scene:
             raise ValueError("Table binding key must identify exactly one row")
         row_number, row = matches[0]
         value, unit = row[value_column], row[unit_column] if unit_column else ""
+        if not value.strip():
+            raise ValueError("Table binding has an empty value; do not invent a missing measurement")
         displayed = prefix + value + (" " + unit if unit else "") + suffix
         element = self.text(ident, displayed, x, y, **style)
         self.data_bindings.append({"id": ident, "source": source, "resolved_path": str(source_path),
@@ -111,9 +114,14 @@ class Scene:
         self.containments.append({"id": ident, "source": parent, "target": child,
                                   "relation": "contains", "claim": claim})
 
-    def arrow(self, ident, d, color=PALETTE["ink"], sw=2, relation="flow", source=None, target=None, claim=None):
+    def arrow(self, ident, d, color=PALETTE["ink"], sw=2, relation="flow", source=None, target=None, claim=None,
+              certainty="supported", condition_labels=()):
         if relation not in {"flow", "sequence", "transport", "activation", "inhibition", "association", "binding", "unknown", "callout"}:
             raise ValueError("Choose a supported arrow relation or draw an explicit reviewed glyph")
+        if certainty not in {"supported", "inferred", "uncertain", "conflicted"}:
+            raise ValueError("Unsupported claim certainty")
+        if certainty == "conflicted" and relation != "unknown":
+            raise ValueError("Conflicted evidence requires an unknown relation or source resolution")
         marker_id = "arrow-" + color.lstrip("#") + ("-bar" if relation == "inhibition" else "-head")
         end = None
         if relation not in {"association", "binding", "unknown", "callout"}:
@@ -126,9 +134,12 @@ class Scene:
                     self.path(marker_id + "-shape", "M 0 0 L 7 3.5 L 0 7 Z", stroke="none", fill=color, parent=marker)
             end = f"url(#{marker_id})"
         path = self.path(ident, d, color, sw=sw, parent=self.layers["connectors"], marker_end=end,
-                         stroke_dasharray="5 5" if relation in {"callout", "unknown"} else None,
+                         stroke_dasharray="5 5" if relation in {"callout", "unknown"} or certainty != "supported" else None,
                          data_source=source, data_target=target, data_claim=claim, data_relation=relation)
-        self.links.append({"id": ident, "source": source, "target": target, "relation": relation, "claim": claim})
+        self.links.append({"id": ident, "source": source, "target": target, "relation": relation, "claim": claim,
+                           "certainty": certainty, "condition_labels": list(condition_labels),
+                           "path_sha256": semantic_hash(path), "marker_id": marker_id if end else None,
+                           "marker_sha256": semantic_hash(svg_ids(self.defs)[marker_id]) if end else None})
         return path
 
     def asset(self, name, ident, x, y, w, h, parent=None):
@@ -184,8 +195,14 @@ class Scene:
             parent, child = ids[item["source"]], ids[item["target"]]
             if parent is child or child not in list(parent.iter())[1:]:
                 raise ValueError("Containment disagrees with SVG grouping: " + item["id"])
-        if (self.containments or self.data_bindings) and not source_manifest:
-            raise ValueError("Table/containment bindings need an independent source manifest")
+        for link in self.links:
+            if link["id"] not in ids or semantic_hash(ids[link["id"]]) != link["path_sha256"]:
+                raise ValueError("Connector changed after semantic binding: " + link["id"])
+            marker_id = link["marker_id"]
+            if marker_id and (marker_id not in ids or semantic_hash(ids[marker_id]) != link["marker_sha256"]):
+                raise ValueError("Relationship marker changed after semantic binding: " + link["id"])
+        if (any(link["relation"] != "callout" for link in self.links) or self.containments or self.data_bindings or self.category_encodings) and not source_manifest:
+            raise ValueError("Scientific links/table/containment bindings need an independent source manifest")
         if source_manifest:
             checked, sources, evidence=check_evidence(source_manifest,path.parent)
             if checked["errors"]:
@@ -222,6 +239,20 @@ class Scene:
                     raise ValueError(f"Claim has missing evidence: {link['claim']}")
                 if (claim["subject"], claim["object"], claim["predicate"]) != (link["source"], link["target"], link["relation"]):
                     raise ValueError(f"Claim disagrees with connector: {link['id']}")
+                if link["relation"] != "contains":
+                    if claim.get("certainty", "supported") != link["certainty"]:
+                        raise ValueError("Claim certainty differs from the visible connector: " + link["id"])
+                    conditions = claim.get("conditions", [])
+                    if not isinstance(conditions, list) or any(not isinstance(c,str) or not c.strip() for c in conditions):
+                        raise ValueError("Claim conditions must be a list of non-empty source strings")
+                    labels = link["condition_labels"]
+                    if any(ident not in ids for ident in labels):
+                        raise ValueError("Unknown condition label: " + link["id"])
+                    text = normalized(" ".join("".join(ids[ident].itertext()) for ident in labels))
+                    if any(normalized(condition) not in text for condition in conditions):
+                        raise ValueError("Source condition missing from visible labels: " + link["id"])
+                    if labels and not conditions:
+                        raise ValueError("Condition labels have no independent source condition: " + link["id"])
             for item in self.data_bindings:
                 source = sources.get(item["source"])
                 if source is None or Path(source["resolved_path"]).resolve() != Path(item["resolved_path"]):
@@ -230,11 +261,13 @@ class Scene:
                     raise ValueError("Table changed after label construction: " + item["id"])
                 if "".join(ids[item["id"]].itertext()) != item["displayed_text"]:
                     raise ValueError("Bound text was manually changed: " + item["id"])
+            for encoding in self.category_encodings:
+                encoding.validate(sources,ids)
         metadata = ids.get("source-diagram-metadata")
         if metadata is None:
             metadata = self.element("metadata", "source-diagram-metadata", self.root)
         manifest = {"assets": self.assets, "connectors": self.links, "containments": self.containments,
-                    "data_bindings": self.data_bindings, "labels": self.label_records,
+                    "data_bindings": self.data_bindings, "category_encodings": [e.provenance() for e in self.category_encodings], "labels": self.label_records,
                     "source_manifest": source_manifest, "scientific_review": "pending", "visual_review": "pending"}
         metadata.text = json.dumps(manifest, ensure_ascii=False)
         ET.ElementTree(self.root).write(path, encoding="utf-8", xml_declaration=True)

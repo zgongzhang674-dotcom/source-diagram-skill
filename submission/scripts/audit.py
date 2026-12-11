@@ -74,6 +74,37 @@ def check_result(case, result, root, require_review=True):
                 path = path if path.is_absolute() else root / path
                 if not path.is_file():
                     errors.append("Declared artifact is missing: " + str(path_value))
+    # Existing files can be stale even when the exports originally succeeded.
+    export_records = []
+    for checks_path in sorted(root.rglob("*checks.json")):
+        try:
+            checks = load_json(checks_path)
+        except (ValueError, OSError):
+            continue
+        if not isinstance(checks, dict) or not isinstance(checks.get("exports"), dict):
+            continue
+        name = str(checks_path.relative_to(root))
+        source = checks.get("source")
+        if not source:
+            warnings.append(name + ": source fingerprint absent; export freshness is unverified")
+        elif not isinstance(source, dict) or not isinstance(source.get("path"), str) or not source.get("sha256"):
+            errors.append(name + ": invalid editable source fingerprint")
+        else:
+            path = checks_path.parent / source["path"]
+            if not path.is_file() or digest(path) != source.get("sha256"):
+                errors.append(name + ": editable source changed after export; regenerate outputs")
+        for kind, entry in checks["exports"].items():
+            if not isinstance(entry, dict):
+                errors.append(name + ": invalid " + kind + " export record")
+                continue
+            if entry.get("status") != "ok":
+                if str(result.get("status", "")).lower() in {"complete", "completed", "success", "ok"}:
+                    errors.append(name + ": completion claimed with unsuccessful " + kind + " export")
+                continue
+            path = checks_path.parent / str(entry.get("path", ""))
+            if not path.is_file() or digest(path) != entry.get("sha256"):
+                errors.append(name + ": " + kind + " is missing or differs from the verified export")
+        export_records.append(name)
     if require_review:
         review_path = root / "review.json"
         if not review_path.is_file():
@@ -96,7 +127,7 @@ def check_result(case, result, root, require_review=True):
                 if review.get("source_relationship_review") != "passed" or review.get("rendered_preview_review") != "passed":
                     errors.append("Completion claimed while source or visual review is incomplete")
     return {"status": "passed" if not errors else "failed", "errors": errors, "warnings": warnings,
-            "output_contract_check": contract_check, "artifacts": artifacts,
+            "output_contract_check": contract_check, "export_records_checked": export_records, "artifacts": artifacts,
             "scope": "Mechanical delivery checks; recorded agent/human review is not independent benchmark evidence"}
 
 

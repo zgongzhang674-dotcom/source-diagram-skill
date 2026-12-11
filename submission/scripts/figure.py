@@ -12,7 +12,7 @@ import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 
-from common import (INK, SVG, check_evidence, digest, export_svg, load_json,
+from common import (INK, SVG, check_evidence, digest, export_svg, load_json, normalized,
                     read_table, save_json)
 from vendor import panel_geometry as geometry
 
@@ -196,6 +196,11 @@ def validate(spec, base):
         refs = claim.get("evidence", [])
         if not refs or any(ref not in evidence for ref in refs):
             errors.append(f"Claim {ident}: valid source evidence is required")
+        if claim.get("certainty", "supported") not in {"supported", "inferred", "uncertain", "conflicted"}:
+            errors.append(f"Claim {ident}: unrecognized certainty")
+        conditions = claim.get("conditions", [])
+        if not isinstance(conditions, list) or any(not isinstance(c, str) or not c.strip() for c in conditions):
+            errors.append(f"Claim {ident}: conditions must be non-empty source strings")
     for edge in spec.get("edges", []):
         claim = claims.get(edge.get("claim"))
         if not claim or claim.get("predicate") == "contains":
@@ -206,6 +211,10 @@ def validate(spec, base):
                 errors.append(f"Edge {edge.get('id')}: {field} disagrees with source claim {claim['id']}")
             edge[field] = claim[key]
         edge.setdefault("evidence", list(claim.get("evidence", [])))
+        certainty = claim.get("certainty", "supported")
+        if "certainty" in edge and edge["certainty"] != certainty:
+            errors.append(f"Edge {edge.get('id')}: certainty disagrees with source claim {claim['id']}")
+        edge["certainty"] = certainty
     report["claims"] = list(claims.values())
     if not spec.get("case_id"):
         errors.append("case_id is required")
@@ -285,7 +294,7 @@ def validate(spec, base):
                 value_col, unit_col = binding["value_column"], binding.get("unit_column")
                 value = row[value_col]
                 unit = row[unit_col] if unit_col else binding.get("unit", "")
-                if value == "":
+                if not value.strip():
                     raise ValueError("empty source value")
                 if binding.get("category_column"):
                     node["category"] = row[binding["category_column"]]
@@ -347,6 +356,11 @@ def validate(spec, base):
                   group["y"] + group["h"] <= canvas["height_mm"]):
             errors.append(f"{ident}: compartment extends outside canvas")
     for index, note in enumerate(spec.get("notes", [])):
+        note_claims = note.get("claims", [])
+        if not isinstance(note_claims, list) or any(c not in claims for c in note_claims):
+            errors.append(f"Note {index+1}: claims must reference known source claim ids")
+        if note_claims and note.get("presentation_only"):
+            errors.append(f"Note {index+1}: a claim condition is scientific, not presentation-only")
         if not note.get("presentation_only"):
             refs = note.get("evidence", [])
             if not refs or any(ref not in evidence for ref in refs):
@@ -374,11 +388,33 @@ def validate(spec, base):
                            item["x"] + item["w"] <= parent["x"] + parent["w"] - 1 and
                            item["y"] + item["h"] <= parent["y"] + parent["h"] - 1):
             errors.append(f"{item['id']}: outside parent bounds or overlapping its heading")
+    omitted = spec.get("omitted_claims", {})
+    if not isinstance(omitted, dict):
+        errors.append("omitted_claims must map source claim ids to explicit reasons")
+        omitted = {}
+    if any(c not in claims or not isinstance(reason, str) or not reason.strip() for c, reason in omitted.items()):
+        errors.append("Omitted claims require known ids and non-empty reasons")
+    rendered = {edge.get("claim") for edge in spec.get("edges", [])}
     for claim in claims.values():
         if claim.get("predicate") == "contains":
             child = nodes.get(claim["object"], groups.get(claim["object"], {}))
             if claim["subject"] not in groups or (child.get("group") or child.get("parent")) != claim["subject"]:
-                errors.append(f"Claim {claim['id']}: containment differs from the scene hierarchy")
+                if claim['id'] not in omitted:
+                    errors.append(f"Claim {claim['id']}: containment differs from the scene hierarchy")
+            else:
+                rendered.add(claim['id'])
+        if claim['id'] not in omitted:
+            visible = [edge.get('label', '') for edge in spec.get('edges', []) if edge.get('claim') == claim['id']]
+            visible += [note['text'] for note in spec.get('notes', []) if claim['id'] in note.get('claims', [])]
+            text = normalized(' '.join(visible))
+            if any(normalized(c) not in text for c in claim.get('conditions', [])):
+                errors.append(f"Claim {claim['id']}: source condition missing from its visible label/notes")
+    if rendered & set(omitted):
+        errors.append("A source claim cannot be both rendered and omitted")
+    missing = set(claims) - rendered - set(omitted)
+    if missing:
+        errors.append("Source claims were not drawn: " + ", ".join(sorted(missing)))
+    report['omitted_claims'] = omitted
     group_values = list(groups.values())
     for i, group in enumerate(group_values):
         for other in group_values[i+1:]:

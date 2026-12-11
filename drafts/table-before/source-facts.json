@@ -1,0 +1,17 @@
+{
+  "sources": [
+    {
+      "id": "table",
+      "path": "conditions.csv",
+      "sha256": "ee118b250cf38e5cb24689a27332188f48563379708de237a01c9e98db8c585d"
+    },
+    {
+      "id": "brief",
+      "path": "source.txt",
+      "sha256": "871ffc5958ce5818da816d287001ce8d1833168b4b5466c41d6f97be97bff518"
+    }
+  ],
+  "evidence": [],
+  "entities": [],
+  "claims": []
+}

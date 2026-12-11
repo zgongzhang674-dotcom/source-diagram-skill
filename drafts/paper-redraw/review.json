@@ -2,18 +2,19 @@
   "reviewer_type": "agent",
   "source_relationship_review": "passed",
   "rendered_preview_review": "passed",
-  "user_acceptance": "pending",
-  "scope": "Selected CRISPRi workflow only, checked against publisher Fig.1a and Results; curator notes are not primary quotations.",
+  "human_review": "not_performed",
   "preview_files": [
     "figure.png",
     "figure-pdf-preview-1.png"
   ],
+  "source_svg_sha256": "847c883cbad1a463c13ac5535b03cf0d47a78ed6dece230c020fb7107184f48c",
   "findings": [
-    "Repression bar terminates near transcription glyph; DNA is continuous.",
-    "Main arrows denote sequence; phenotype alternatives are separated.",
-    "Other CRISPR modalities, targeting designs, two phenotype alternatives and quantitative panels are outside scope.",
-    "Native SVG paths and text; no experimental result plots.",
-    "Final PNG and PDF preview inspected; labels, endpoint proximity and panel reading order acceptable within the disclosed scope.",
-    "No external expert or user visual approval; passed denotes agent inspection only."
+    "Source Fig.1a and corresponding Results previously read; same selected material and 180 mm canvas retained.",
+    "Continuous DNA, repression bar and sequential main workflow inspected.",
+    "Two sorting branches now terminate toward two vertically separated output objects; phenotype alternatives are not sequential.",
+    "Actual final PNG/PDF and 96 dpi preview inspected; labels, source scope and endpoints reviewed."
+  ],
+  "limitations": [
+    "Selected CRISPRi/three phenotype subset, not the full paper or quantitative panels. No expert/user visual approval."
   ]
 }

@@ -1,0 +1,6 @@
+SOURCE: Curator paraphrases of Kim, Kundu, Viollet and Guan, Nature Cell Biology (2011), doi:10.1038/ncb2152; Fig.8, Fig.2 caption and Discussion inspected 2026-12-12. https://pmc.ncbi.nlm.nih.gov/articles/PMC3987946/
+SCOPE: Paper-reported glucose response model using mouse Ulk1 residue numbering. Conceptual vector objects, not molecular structures or measured results. TSC/Rheb intermediates are summarized; other nutrient responses are excluded.
+HIGH: In glucose-sufficient conditions the model has inactive AMPK and active mTORC1. mTORC1 phosphorylation of Ulk1 Ser757 prevents AMPK association and activation; Ulk1 is inactive.
+LOW: In glucose-starved conditions AMPK suppresses mTORC1 through TSC2 and Raptor, reducing Ulk1 Ser757 phosphorylation. AMPK associates with Ulk1 and activates it by phosphorylation of Ser317 and Ser777. Active Ulk1 promotes autophagy.
+COMPLEX: Fig.8 depicts Ulk1 with Atg13 and FIP200. AMPK is associated with the active complex in the low-glucose model.
+LIMIT: Discussion states that mouse Ulk1 Ser777 is not conserved in human Ulk1. This diagram does not generalize these residue labels to humans or summarize later literature.

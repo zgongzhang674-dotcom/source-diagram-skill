@@ -1,0 +1,32 @@
+{
+  "scope": "Synthetic regression probes, not official score explanations",
+  "observations": [
+    {
+      "case": "scientific_arrow_without_source_manifest",
+      "invalid_input_accepted": false,
+      "message": "Scientific links/table/containment bindings need an independent source manifest"
+    },
+    {
+      "case": "inhibition_marker_removed_after_construction",
+      "invalid_input_accepted": false,
+      "message": "Connector changed after semantic binding: inhibition"
+    },
+    {
+      "case": "uncertain_claim_rendered_as_solid_supported_relation",
+      "invalid_input_accepted": false,
+      "message": "Claim certainty differs from the visible connector: inhibition"
+    },
+    {
+      "case": "blank_value_in_source_table",
+      "invalid_input_accepted": false,
+      "message": "Table binding has an empty value; do not invent a missing measurement"
+    },
+    {
+      "case": "source_edited_after_exports",
+      "invalid_input_accepted": false,
+      "audit_errors": [
+        "export-checks.json: editable source changed after export; regenerate outputs"
+      ]
+    }
+  ]
+}

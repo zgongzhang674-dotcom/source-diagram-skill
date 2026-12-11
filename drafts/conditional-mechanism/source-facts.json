@@ -1,0 +1,283 @@
+{
+  "sources": [
+    {
+      "id": "notes",
+      "path": "source-notes.txt",
+      "sha256": "4ebcd2af8afbcdeeb8252ec57a28d499278d72bcc6e33eb63320578a627b94db",
+      "kind": "curator_paraphrase",
+      "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3987946/",
+      "figure": "8"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e2",
+      "source": "notes",
+      "locator": {
+        "kind": "lines",
+        "start": 2
+      },
+      "excerpt": "SCOPE: Paper-reported glucose response model using mouse Ulk1 residue numbering. Conceptual vector objects, not molecular structures or measured results. TSC/Rheb intermediates are summarized; other nutrient responses are excluded."
+    },
+    {
+      "id": "e3",
+      "source": "notes",
+      "locator": {
+        "kind": "lines",
+        "start": 3
+      },
+      "excerpt": "HIGH: In glucose-sufficient conditions the model has inactive AMPK and active mTORC1. mTORC1 phosphorylation of Ulk1 Ser757 prevents AMPK association and activation; Ulk1 is inactive."
+    },
+    {
+      "id": "e4",
+      "source": "notes",
+      "locator": {
+        "kind": "lines",
+        "start": 4
+      },
+      "excerpt": "LOW: In glucose-starved conditions AMPK suppresses mTORC1 through TSC2 and Raptor, reducing Ulk1 Ser757 phosphorylation. AMPK associates with Ulk1 and activates it by phosphorylation of Ser317 and Ser777. Active Ulk1 promotes autophagy."
+    },
+    {
+      "id": "e5",
+      "source": "notes",
+      "locator": {
+        "kind": "lines",
+        "start": 5
+      },
+      "excerpt": "COMPLEX: Fig.8 depicts Ulk1 with Atg13 and FIP200. AMPK is associated with the active complex in the low-glucose model."
+    },
+    {
+      "id": "e6",
+      "source": "notes",
+      "locator": {
+        "kind": "lines",
+        "start": 6
+      },
+      "excerpt": "LIMIT: Discussion states that mouse Ulk1 Ser777 is not conserved in human Ulk1. This diagram does not generalize these residue labels to humans or summarize later literature."
+    }
+  ],
+  "entities": [
+    {
+      "id": "high-ampk",
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "id": "high-mtor",
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "id": "high-ulk",
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "id": "low-ampk",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "low-mtor",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "low-ulk",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "bound-ampk",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "autophagy",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "high-atg13",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "high-fip200",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "low-atg13",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "low-fip200",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "high-complex",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "low-complex",
+      "evidence": [
+        "e5"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-high",
+      "subject": "high-mtor",
+      "object": "high-ulk",
+      "predicate": "inhibition",
+      "evidence": [
+        "e3",
+        "e2"
+      ],
+      "conditions": [
+        "Glucose sufficient",
+        "Mouse Ulk1 numbering"
+      ]
+    },
+    {
+      "id": "c-low-mtor",
+      "subject": "low-ampk",
+      "object": "low-mtor",
+      "predicate": "inhibition",
+      "evidence": [
+        "e4",
+        "e2"
+      ],
+      "conditions": [
+        "Glucose starved",
+        "Mouse Ulk1 numbering"
+      ]
+    },
+    {
+      "id": "c-low-ulk",
+      "subject": "low-ampk",
+      "object": "low-ulk",
+      "predicate": "activation",
+      "evidence": [
+        "e4",
+        "e2"
+      ],
+      "conditions": [
+        "Glucose starved",
+        "Mouse Ulk1 numbering"
+      ]
+    },
+    {
+      "id": "c-binding",
+      "subject": "bound-ampk",
+      "object": "low-ulk",
+      "predicate": "binding",
+      "evidence": [
+        "e4",
+        "e2"
+      ],
+      "conditions": [
+        "Glucose starved",
+        "Mouse Ulk1 numbering"
+      ]
+    },
+    {
+      "id": "c-autophagy",
+      "subject": "low-ulk",
+      "object": "autophagy",
+      "predicate": "activation",
+      "evidence": [
+        "e4",
+        "e2"
+      ],
+      "conditions": [
+        "Glucose starved",
+        "Mouse Ulk1 numbering"
+      ]
+    },
+    {
+      "id": "member-high-ulk",
+      "subject": "high-complex",
+      "predicate": "contains",
+      "object": "high-ulk",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "member-high-atg13",
+      "subject": "high-complex",
+      "predicate": "contains",
+      "object": "high-atg13",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "member-high-fip200",
+      "subject": "high-complex",
+      "predicate": "contains",
+      "object": "high-fip200",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "member-low-ulk",
+      "subject": "low-complex",
+      "predicate": "contains",
+      "object": "low-ulk",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "member-low-atg13",
+      "subject": "low-complex",
+      "predicate": "contains",
+      "object": "low-atg13",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "member-low-fip200",
+      "subject": "low-complex",
+      "predicate": "contains",
+      "object": "low-fip200",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "member-bound-ampk",
+      "subject": "low-complex",
+      "predicate": "contains",
+      "object": "bound-ampk",
+      "evidence": [
+        "e5"
+      ]
+    }
+  ],
+  "scope": "Selected 2011 mouse-residue model; TSC/Rheb detail and other nutrient responses excluded.",
+  "omitted_claims": {},
+  "source_review": "Primary figure and related Discussion actually inspected; notes are paraphrases."
+}

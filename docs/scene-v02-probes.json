@@ -1,0 +1,30 @@
+{
+  "scope": "Synthetic regression probes, not official score explanations",
+  "observations": [
+    {
+      "case": "scientific_arrow_without_source_manifest",
+      "invalid_input_accepted": true,
+      "message": null
+    },
+    {
+      "case": "inhibition_marker_removed_after_construction",
+      "invalid_input_accepted": true,
+      "message": null
+    },
+    {
+      "case": "uncertain_claim_rendered_as_solid_supported_relation",
+      "invalid_input_accepted": true,
+      "message": null
+    },
+    {
+      "case": "blank_value_in_source_table",
+      "invalid_input_accepted": true,
+      "message": null
+    },
+    {
+      "case": "source_edited_after_exports",
+      "invalid_input_accepted": true,
+      "audit_errors": []
+    }
+  ]
+}
