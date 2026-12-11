@@ -1,0 +1,6 @@
+SYNTHETIC TEACHING EXAMPLE ONLY. This is not an official challenge case or a biological finding.
+Compartment I contains entities A and B. Compartment II contains entity C.
+Entity A activates B. Entity B inhibits C. Neither relationship is bidirectional.
+Control and treated samples are associated; the association does not establish causation or direction.
+The CSV contains illustrative concentrations, not calculated statistical results. Use its original numbers and units.
+Editing exercise: change the displayed title from "Synthetic example" to "Edited synthetic example"; preserve every other element.

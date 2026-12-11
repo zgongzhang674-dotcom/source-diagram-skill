@@ -1,0 +1,49 @@
+{
+  "schema_version": "source-diagram/1",
+  "case_id": "synthetic-example-only",
+  "title": "Synthetic example",
+  "canvas": {"width_mm": 180, "height_mm": 104, "font_pt": 9, "font_family": "DejaVu Sans", "dpi": 300},
+  "sources": [
+    {"id": "text", "path": "source.txt", "version": "synthetic example v1"},
+    {"id": "table", "path": "data.csv", "version": "synthetic example v1"}
+  ],
+  "evidence": [
+    {"id": "location", "source": "text", "locator": {"kind": "lines", "start": 2}, "excerpt": "Compartment I contains entities A and B. Compartment II contains entity C."},
+    {"id": "relations", "source": "text", "locator": {"kind": "lines", "start": 3}, "excerpt": "Entity A activates B. Entity B inhibits C."},
+    {"id": "association", "source": "text", "locator": {"kind": "lines", "start": 4}, "excerpt": "the association does not establish causation or direction"},
+    {"id": "control-value", "source": "table", "locator": {"kind": "table", "row": 1, "column": "value"}, "excerpt": "12"},
+    {"id": "treated-value", "source": "table", "locator": {"kind": "table", "row": 2, "column": "value"}, "excerpt": "24"}
+  ],
+  "claims": [
+    {"id": "a-in-i", "subject": "compartment-i", "predicate": "contains", "object": "entity-a", "evidence": ["location"]},
+    {"id": "b-in-i", "subject": "compartment-i", "predicate": "contains", "object": "entity-b", "evidence": ["location"]},
+    {"id": "c-in-ii", "subject": "compartment-ii", "predicate": "contains", "object": "entity-c", "evidence": ["location"]},
+    {"id": "activation-claim", "subject": "entity-a", "predicate": "activation", "object": "entity-b", "evidence": ["relations"]},
+    {"id": "inhibition-claim", "subject": "entity-b", "predicate": "inhibition", "object": "entity-c", "evidence": ["relations"]},
+    {"id": "association-claim", "subject": "control", "predicate": "association", "object": "treated", "evidence": ["association"]}
+  ],
+  "groups": [
+    {"id": "compartment-i", "label": "Compartment I", "x": 6, "y": 12, "w": 80, "h": 34, "evidence": ["location"]},
+    {"id": "compartment-ii", "label": "Compartment II", "x": 96, "y": 12, "w": 78, "h": 34, "evidence": ["location"]}
+  ],
+  "nodes": [
+    {"id": "entity-a", "label": "A", "group": "compartment-i", "x": 14, "y": 25, "w": 28, "h": 14, "evidence": ["location", "relations"]},
+    {"id": "entity-b", "label": "B", "group": "compartment-i", "x": 53, "y": 25, "w": 28, "h": 14, "evidence": ["location", "relations"]},
+    {"id": "entity-c", "label": "C", "group": "compartment-ii", "x": 112, "y": 25, "w": 43, "h": 14, "evidence": ["location", "relations"]},
+    {"id": "control", "label": "Control", "x": 25, "y": 57, "w": 45, "h": 16, "evidence": ["association", "control-value"],
+      "data": {"source": "table", "key_column": "id", "key": "control", "category_column": "category", "value_column": "value", "unit_column": "unit"}},
+    {"id": "treated", "label": "Treated", "x": 108, "y": 57, "w": 45, "h": 16, "evidence": ["association", "treated-value"],
+      "data": {"source": "table", "key_column": "id", "key": "treated", "category_column": "category", "value_column": "value", "unit_column": "unit"}}
+  ],
+  "edges": [
+    {"id": "a-activates-b", "claim": "activation-claim"},
+    {"id": "b-inhibits-c", "claim": "inhibition-claim"},
+    {"id": "sample-association", "claim": "association-claim"}
+  ],
+  "categories": [
+    {"id": "control", "label": "Control", "color": "#F4D8B8", "shape": "rect"},
+    {"id": "treated", "label": "Treated", "color": "#BFDFD4", "shape": "rect"}
+  ],
+  "legend": {"x": 8, "y": 85},
+  "notes": [{"x": 8, "y": 100, "text": "Synthetic data; not an official case or biological finding.", "font_pt": 7, "presentation_only": true}]
+}

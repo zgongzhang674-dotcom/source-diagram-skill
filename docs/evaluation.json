@@ -1,0 +1,229 @@
+{
+  "scope": "Synthetic local evaluation; no official cases, no external-model run, no claimed platform score",
+  "results": [
+    {
+      "name": "source_versions_and_evidence",
+      "status": "passed",
+      "seconds": 0.1552,
+      "detail": "Valid source accepted; missing source, stale version and nonexistent excerpt rejected"
+    },
+    {
+      "name": "scientific_claim_binding_and_boundary",
+      "status": "passed",
+      "seconds": 0.1702,
+      "detail": {
+        "caught": [
+          "edge reversal",
+          "inhibition changed to activation",
+          "containment drift"
+        ],
+        "explicit_blind_spot": "A scientifically wrong source claim can still pass mechanical checks; source review is mandatory"
+      }
+    },
+    {
+      "name": "exact_table_refresh_and_legend",
+      "status": "passed",
+      "seconds": 1.8815,
+      "detail": {
+        "new_value": "Treated\n30.50 µM",
+        "precision_and_unit_preserved": true,
+        "dimensions_mm": [
+          180.0,
+          104.0
+        ]
+      }
+    },
+    {
+      "name": "controlled_geometry_component_comparison",
+      "status": "passed",
+      "seconds": 0.9159,
+      "detail": {
+        "fixtures": 4,
+        "scope": "Controlled deterministic-component ablation, not full PaperViz/AutoIllustrate/Agent comparison"
+      }
+    },
+    {
+      "name": "chinese_greek_units_and_css_pixel_size",
+      "status": "passed",
+      "seconds": 0.5831,
+      "detail": {
+        "pdf_mm": [
+          [
+            105.8333,
+            63.5
+          ]
+        ],
+        "png_px": [
+          1250,
+          750
+        ],
+        "fonts": {
+          "count": 1,
+          "all_embedded": true,
+          "note": "No font rows can mean outlined text; that is not proof of editable text"
+        }
+      }
+    },
+    {
+      "name": "original_preservation_and_simultaneous_label_swap",
+      "status": "passed",
+      "seconds": 0.7525,
+      "detail": {
+        "byte_preserved": true,
+        "label_swap_correct": true,
+        "idless_subscripts_preserved": true,
+        "pixels_outside_requested_regions_unchanged": true
+      }
+    },
+    {
+      "name": "unsafe_edits_rejected_and_idless_selector",
+      "status": "passed",
+      "seconds": 0.7621,
+      "detail": "Stale, ambiguous and span-flattening edits rejected; unique idless selector works; originals remain intact"
+    },
+    {
+      "name": "honest_missing_backend_fallback",
+      "status": "passed",
+      "seconds": 0.0235,
+      "detail": "Unavailable backends reported partial; older PNG/PDF not reused for TIFF/EPS"
+    },
+    {
+      "name": "original_contract_and_review_gate",
+      "status": "passed",
+      "seconds": 0.4276,
+      "detail": "Original contract fields enforced; completion rejected when actual review unavailable"
+    },
+    {
+      "name": "text_package_limits_and_upstream_integrity",
+      "status": "passed",
+      "seconds": 0.1626,
+      "detail": {
+        "files": 22,
+        "bytes": 171558,
+        "unmodified_upstream_hash": "d6ef28fd60e1e28e0769e105598537ba181984cce8b7f15d8be065608b875916"
+      }
+    },
+    {
+      "name": "three_repeated_actual_exports",
+      "status": "passed",
+      "seconds": 2.539,
+      "detail": {
+        "repeats": 3,
+        "svg_identical": true,
+        "seconds": [
+          0.8280714119999857,
+          0.8862905470000442,
+          0.8080509299999221
+        ],
+        "median_seconds": 0.8280714119999857,
+        "formats": [
+          "SVG",
+          "PDF",
+          "PNG",
+          "TIFF",
+          "EPS"
+        ]
+      }
+    },
+    {
+      "name": "four_af_arc_glyphs_and_real_eps_render",
+      "status": "passed",
+      "seconds": 0.9482,
+      "detail": {
+        "types": [
+          "positive_influence",
+          "negative_influence",
+          "unknown_influence",
+          "necessary_stimulation"
+        ],
+        "eps_actually_rendered": true,
+        "full_sbgn_conformance": "not_claimed"
+      }
+    }
+  ],
+  "component_comparison": [
+    {
+      "fixture": "edge_label_over_node",
+      "repeats": 3,
+      "rejected": {
+        "without_reused_geometry": [
+          false,
+          false,
+          false
+        ],
+        "with_reused_geometry": [
+          true,
+          true,
+          true
+        ]
+      },
+      "median_seconds": {
+        "without_reused_geometry": 0.03195922999998402,
+        "with_reused_geometry": 0.04653544400002829
+      }
+    },
+    {
+      "fixture": "edge_label_outside_canvas",
+      "repeats": 3,
+      "rejected": {
+        "without_reused_geometry": [
+          false,
+          false,
+          false
+        ],
+        "with_reused_geometry": [
+          true,
+          true,
+          true
+        ]
+      },
+      "median_seconds": {
+        "without_reused_geometry": 0.04426863100002265,
+        "with_reused_geometry": 0.030015684000090914
+      }
+    },
+    {
+      "fixture": "duplicate_route_waypoint",
+      "repeats": 3,
+      "rejected": {
+        "without_reused_geometry": [
+          false,
+          false,
+          false
+        ],
+        "with_reused_geometry": [
+          true,
+          true,
+          true
+        ]
+      },
+      "median_seconds": {
+        "without_reused_geometry": 0.045156576999943354,
+        "with_reused_geometry": 0.03068377599993255
+      }
+    },
+    {
+      "fixture": "ambiguous_same_color_crossing",
+      "repeats": 3,
+      "rejected": {
+        "without_reused_geometry": [
+          false,
+          false,
+          false
+        ],
+        "with_reused_geometry": [
+          true,
+          true,
+          true
+        ]
+      },
+      "median_seconds": {
+        "without_reused_geometry": 0.031166716000029737,
+        "with_reused_geometry": 0.04295903199999884
+      }
+    }
+  ],
+  "passed": 12,
+  "failed": 0,
+  "visual_review": "pending actual image inspection; not automatically passed by this script"
+}

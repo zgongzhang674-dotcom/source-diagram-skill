@@ -1,0 +1,4 @@
+interface:
+  display_name: "Source Diagram"
+  short_description: "Traceable, editable scientific diagrams"
+  default_prompt: "Use -diagram to create or edit a scientific diagram from supplied sources and verify its editable files and exports."
