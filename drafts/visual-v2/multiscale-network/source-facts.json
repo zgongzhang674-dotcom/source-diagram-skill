@@ -1,0 +1,186 @@
+{
+  "sources": [
+    {
+      "id": "brief",
+      "path": "source.txt",
+      "sha256": "99d43f42a17ea2988240b7c7569d92f1a1b65296ceeed204840a48c63f3b6854",
+      "version": "synthetic visual fixture v2"
+    }
+  ],
+  "fixture": "synthetic; no experimental observations or performance results",
+  "evidence": [
+    {
+      "id": "line-7",
+      "source": "brief",
+      "locator": {
+        "kind": "lines",
+        "start": 7
+      },
+      "excerpt": "NET1: A synthetic image is encoded at three spatial scales in sequence: encoder 1, encoder 2, encoder 3."
+    },
+    {
+      "id": "line-8",
+      "source": "brief",
+      "locator": {
+        "kind": "lines",
+        "start": 8
+      },
+      "excerpt": "NET2: Features from all three scales are resized to the same grid, concatenated, and mixed by a convolution to obtain fused features."
+    },
+    {
+      "id": "line-9",
+      "source": "brief",
+      "locator": {
+        "kind": "lines",
+        "start": 9
+      },
+      "excerpt": "NET3: A segmentation head maps fused features to a synthetic output mask. This fixture contains no accuracy claim or experimental result."
+    },
+    {
+      "id": "line-10",
+      "source": "brief",
+      "locator": {
+        "kind": "lines",
+        "start": 10
+      },
+      "excerpt": "NET4: The enlarged fusion panel expands the fusion stage in the overview, with three inputs, alignment, concatenation and convolution in that order. Feature stacks are symbolic, not actual learned activations."
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-input-e1",
+      "subject": "input",
+      "predicate": "flow",
+      "object": "e1",
+      "evidence": [
+        "line-7"
+      ]
+    },
+    {
+      "id": "claim-e1-e2",
+      "subject": "e1",
+      "predicate": "flow",
+      "object": "e2",
+      "evidence": [
+        "line-7"
+      ]
+    },
+    {
+      "id": "claim-e2-e3",
+      "subject": "e2",
+      "predicate": "flow",
+      "object": "e3",
+      "evidence": [
+        "line-7"
+      ]
+    },
+    {
+      "id": "claim-e1-fusion",
+      "subject": "e1",
+      "predicate": "flow",
+      "object": "fusion",
+      "evidence": [
+        "line-8"
+      ]
+    },
+    {
+      "id": "claim-e2-fusion",
+      "subject": "e2",
+      "predicate": "flow",
+      "object": "fusion",
+      "evidence": [
+        "line-8"
+      ]
+    },
+    {
+      "id": "claim-e3-fusion",
+      "subject": "e3",
+      "predicate": "flow",
+      "object": "fusion",
+      "evidence": [
+        "line-8"
+      ]
+    },
+    {
+      "id": "claim-fusion-head",
+      "subject": "fusion",
+      "predicate": "flow",
+      "object": "head",
+      "evidence": [
+        "line-9"
+      ]
+    },
+    {
+      "id": "claim-head-output",
+      "subject": "head",
+      "predicate": "flow",
+      "object": "output",
+      "evidence": [
+        "line-9"
+      ]
+    },
+    {
+      "id": "claim-align-in-0",
+      "subject": "input-f0",
+      "predicate": "flow",
+      "object": "align",
+      "evidence": [
+        "line-10"
+      ]
+    },
+    {
+      "id": "claim-align-in-1",
+      "subject": "input-f1",
+      "predicate": "flow",
+      "object": "align",
+      "evidence": [
+        "line-10"
+      ]
+    },
+    {
+      "id": "claim-align-in-2",
+      "subject": "input-f2",
+      "predicate": "flow",
+      "object": "align",
+      "evidence": [
+        "line-10"
+      ]
+    },
+    {
+      "id": "claim-align-stack",
+      "subject": "align",
+      "predicate": "flow",
+      "object": "aligned-features",
+      "evidence": [
+        "line-10"
+      ]
+    },
+    {
+      "id": "claim-stack-concat",
+      "subject": "aligned-features",
+      "predicate": "flow",
+      "object": "concat",
+      "evidence": [
+        "line-10"
+      ]
+    },
+    {
+      "id": "claim-concat-mix",
+      "subject": "concat",
+      "predicate": "flow",
+      "object": "mix",
+      "evidence": [
+        "line-10"
+      ]
+    },
+    {
+      "id": "claim-mix-fused",
+      "subject": "mix",
+      "predicate": "flow",
+      "object": "fused",
+      "evidence": [
+        "line-10"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,17 @@
-# 最小示例：仅为合成数据
+# 构图示例与最小回归示例
+
+`build_visual_examples.py` 生成两种更完整的可编辑构图：生物实验/成像流程、
+网络总览/融合细节。事实来自 `visual-source.txt` 的合成描述，不是科研结果。
+图稿含 Bioicons CC0 路径、原生文字、独立连线、分层对象和来源映射。
+
+```bash
+python -B /skills/weekly-skill/examples/build_visual_examples.py --out /app/work/visual-examples
+```
+
+实际执行后仍需查看 PNG 和 PDF，不能以成功生成文件代替视觉检查。
+`run_example.py` 是下面的最小关系/编辑回归例，不代表论文图的视觉目标。
+
+## 最小示例：仅为合成数据
 
 本例包含不存在于真实生物学中的 A/B/C 实体和 12/24 µM 示例值。
 它展示完整接口，**不是组织方三个固定案例，不是正式测试答案**。

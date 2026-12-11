@@ -1,0 +1,17 @@
+{
+  "reviewer_type": "agent",
+  "source_relationship_review": "passed",
+  "rendered_preview_review": "partial",
+  "user_acceptance": "pending",
+  "scope": "Synthetic brief only; this is not a formal-case or journal-quality certification.",
+  "findings": [
+    "Viewed actual PNG and PDF renderings.",
+    "Repaired label crowding, feature-map arrow crossings and boundary point placement.",
+    "Native editable text and vector paths retained.",
+    "User review of the new visual style is pending."
+  ],
+  "preview_files": [
+    "figure.png",
+    "figure-pdf-preview-1.png"
+  ]
+}

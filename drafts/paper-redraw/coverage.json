@@ -1,0 +1,128 @@
+{
+  "entities": 11,
+  "relations": 6,
+  "scope": "Selected CRISPRi workflow from Fig.1a; excludes other modalities and targeting strategies, drug-response and reporter readouts, all quantitative panels.",
+  "mapping": [
+    {
+      "id": "complex",
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "id": "transcription",
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "id": "library",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "delivery",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "phenotyping",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "sequencing",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "analysis",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "validation",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "growth",
+      "evidence": [
+        "e6"
+      ]
+    },
+    {
+      "id": "protein-sort",
+      "evidence": [
+        "e6"
+      ]
+    },
+    {
+      "id": "rna-sort",
+      "evidence": [
+        "e6"
+      ]
+    },
+    {
+      "id": "c-repress",
+      "subject": "complex",
+      "object": "transcription",
+      "predicate": "inhibition",
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "id": "c-library-delivery",
+      "subject": "library",
+      "object": "delivery",
+      "predicate": "sequence",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "c-delivery-phenotype",
+      "subject": "delivery",
+      "object": "phenotyping",
+      "predicate": "sequence",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "c-phenotype-sequence",
+      "subject": "phenotyping",
+      "object": "sequencing",
+      "predicate": "sequence",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "c-sequence-analysis",
+      "subject": "sequencing",
+      "object": "analysis",
+      "predicate": "sequence",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "c-analysis-validation",
+      "subject": "analysis",
+      "object": "validation",
+      "predicate": "sequence",
+      "evidence": [
+        "e5"
+      ]
+    }
+  ],
+  "scientific_interpretation_verified_by": "agent source review, not automated entailment"
+}

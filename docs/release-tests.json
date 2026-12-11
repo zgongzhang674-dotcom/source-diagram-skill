@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "name": "complex_scene_table_refresh_and_containment",
+      "status": "passed",
+      "before": "24.00 µM",
+      "after": "30.50 µM",
+      "precision_retained": true,
+      "containments": 2,
+      "repeat_save": true
+    },
+    {
+      "name": "table_changed_after_layout",
+      "status": "passed",
+      "rejection": "Table changed after label construction: dose-reference"
+    },
+    {
+      "name": "manual_value_or_unit_change",
+      "status": "passed",
+      "rejection": "Bound text was manually changed: dose-perturbed"
+    },
+    {
+      "name": "parallel_objects_cannot_claim_containment",
+      "status": "passed",
+      "rejection": "Containment disagrees with SVG grouping: binding-reference"
+    },
+    {
+      "name": "ambiguous_table_key",
+      "status": "passed",
+      "rejection": "Table binding key must identify exactly one row"
+    },
+    {
+      "name": "contradictory_omission_record",
+      "status": "passed",
+      "rejection": "A claim cannot be both drawn and omitted"
+    },
+    {
+      "name": "same_content_v01_renderer_comparison",
+      "status": "generated_for_visual_review",
+      "nodes": 11,
+      "claims": 6,
+      "canvas_mm": [
+        180,
+        120.6
+      ],
+      "v01_commit": "cd604afbf77f08ddc1f09568c91aec6b5d12e8cd",
+      "v01_script_sha256": "2c6093152b56598b1743d9fd363ae668c396474b9a3e20a2bf12fca7de7ff99b",
+      "source_sha256": "5875b507afb4cf43fc0067785c44626cbe22ecca6e406580ccb7b5038ff65038",
+      "limitation": "Same selected content; diagram primitives differ. This is not a base-Agent vs Skill-Agent test."
+    },
+    {
+      "name": "word_preserving_layout_regression",
+      "status": "passed",
+      "delivery_lines": [
+        "Lentiviral",
+        "delivery"
+      ],
+      "sequencing_lines": [
+        "Guide",
+        "sequencing"
+      ],
+      "overlong_identifier": "rejected; not silently split"
+    }
+  ],
+  "official_benchmark": false
+}

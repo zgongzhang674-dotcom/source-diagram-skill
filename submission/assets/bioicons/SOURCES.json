@@ -1,0 +1,50 @@
+[
+  {
+    "id": "organoid",
+    "file": "organoid.svg",
+    "author": "Marcel Tisch",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://github.com/duerrsimon/bioicons/blob/30f1dd71314bf99d22668318769e5f91834660ee/static/icons/cc-0/Cell_culture/Marcel_Tisch/organoid.svg",
+    "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+    "upstream_sha256": "7c8384e0e92c38c0c9f3b6f58923ea361c2c1d4402bf53c1aca8a916342a78cb",
+    "distributed_sha256": "2a7b7db18a03dbe978054f0111422e4c6e1e9e4645662c910c1394c101fb76b0",
+    "modification": "Removed external SVG DOCTYPE if present; inlined simple class CSS; normalized XML. Geometry and colors retained."
+  },
+  {
+    "id": "plate-96",
+    "file": "plate-96.svg",
+    "author": "Marcel Tisch",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://github.com/duerrsimon/bioicons/blob/30f1dd71314bf99d22668318769e5f91834660ee/static/icons/cc-0/Cell_culture/Marcel_Tisch/96_well_plate.svg",
+    "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+    "upstream_sha256": "9954d153c6b6ee5907d83cc53a2ca8b12fff23c1de694c1124679f9fd2c5fb34",
+    "distributed_sha256": "d0b4a05b1c9d4b8fbbd8c4a3eb8b452106263973f49b5b70a0bcacb2b2a8638a",
+    "modification": "Removed external SVG DOCTYPE if present; inlined simple class CSS; normalized XML. Geometry and colors retained."
+  },
+  {
+    "id": "culture-dish",
+    "file": "culture-dish.svg",
+    "author": "Marcel Tisch",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://github.com/duerrsimon/bioicons/blob/30f1dd71314bf99d22668318769e5f91834660ee/static/icons/cc-0/Cell_culture/Marcel_Tisch/CC_dish.svg",
+    "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+    "upstream_sha256": "934c188015b49dd8bc5d0776033d211b61c44f6aa213f09d4da805e7612d4b9a",
+    "distributed_sha256": "076d7f9696a8df8cdf2048f57e1f1fbfaac79b75b56d23b46e5c03669a56f43d",
+    "modification": "Removed external SVG DOCTYPE if present; inlined simple class CSS; normalized XML. Geometry and colors retained."
+  },
+  {
+    "id": "microscope",
+    "file": "microscope.svg",
+    "author": "Divakar Badal",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://github.com/duerrsimon/bioicons/blob/30f1dd71314bf99d22668318769e5f91834660ee/static/icons/cc-0/Microbiology/Divakar-Badal/inverted_microscope.svg",
+    "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+    "upstream_sha256": "e3975507e03f288d004f1665037d0b0e498bc1c45a79da2cb8c558c7ac7d29f3",
+    "distributed_sha256": "03837343ed37aef1b41859a9b4ee318a65e39c0978f12069b956205201e13f3a",
+    "modification": "Removed external SVG DOCTYPE if present; inlined simple class CSS; normalized XML. Geometry and colors retained."
+  }
+]

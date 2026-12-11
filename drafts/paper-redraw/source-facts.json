@@ -1,0 +1,177 @@
+{
+  "sources": [
+    {
+      "id": "curator-notes",
+      "path": "source-notes.txt",
+      "sha256": "5875b507afb4cf43fc0067785c44626cbe22ecca6e406580ccb7b5038ff65038",
+      "version": "publisher article and Fig.1a checked 2026-12-11",
+      "kind": "curator_paraphrase",
+      "primary_url": "https://www.nature.com/articles/s41592-024-02216-7"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e3",
+      "source": "curator-notes",
+      "locator": {
+        "kind": "lines",
+        "start": 3
+      },
+      "excerpt": "MECHANISM: CRISPRi uses a nuclease-inactive Cas9 fused with KRAB for repression of transcription. Source: Results, paragraph immediately following Fig. 1, plus Fig. 1a strategy panel."
+    },
+    {
+      "id": "e4",
+      "source": "curator-notes",
+      "locator": {
+        "kind": "lines",
+        "start": 4
+      },
+      "excerpt": "DELIVERY: The illustrated screen introduces guides using lentiviral delivery with low infection multiplicity, then assesses phenotypes. Source: same Results paragraph and Fig. 1a workflow strip."
+    },
+    {
+      "id": "e5",
+      "source": "curator-notes",
+      "locator": {
+        "kind": "lines",
+        "start": 5
+      },
+      "excerpt": "READOUT: Guide sequences are read out and their relative abundance changes analyzed; individual guide effects are subsequently validated in the illustrated workflow. Source: Fig. 1a workflow strip; Results paragraph supports sequencing and abundance comparison."
+    },
+    {
+      "id": "e6",
+      "source": "curator-notes",
+      "locator": {
+        "kind": "lines",
+        "start": 6
+      },
+      "excerpt": "PHENOTYPES: Fig. 1a includes growth, drug response, antibody-based protein sorting, reporter-based protein sorting, and RNA-level sorting (FlowFISH). This redraw displays growth, antibody-based protein sorting and FlowFISH only."
+    }
+  ],
+  "entities": [
+    {
+      "id": "complex",
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "id": "transcription",
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "id": "library",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "delivery",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "phenotyping",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "sequencing",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "analysis",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "validation",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "growth",
+      "evidence": [
+        "e6"
+      ]
+    },
+    {
+      "id": "protein-sort",
+      "evidence": [
+        "e6"
+      ]
+    },
+    {
+      "id": "rna-sort",
+      "evidence": [
+        "e6"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-repress",
+      "subject": "complex",
+      "object": "transcription",
+      "predicate": "inhibition",
+      "evidence": [
+        "e3"
+      ]
+    },
+    {
+      "id": "c-library-delivery",
+      "subject": "library",
+      "object": "delivery",
+      "predicate": "sequence",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "c-delivery-phenotype",
+      "subject": "delivery",
+      "object": "phenotyping",
+      "predicate": "sequence",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "id": "c-phenotype-sequence",
+      "subject": "phenotyping",
+      "object": "sequencing",
+      "predicate": "sequence",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "c-sequence-analysis",
+      "subject": "sequencing",
+      "object": "analysis",
+      "predicate": "sequence",
+      "evidence": [
+        "e5"
+      ]
+    },
+    {
+      "id": "c-analysis-validation",
+      "subject": "analysis",
+      "object": "validation",
+      "predicate": "sequence",
+      "evidence": [
+        "e5"
+      ]
+    }
+  ],
+  "scope": "Selected CRISPRi workflow from Fig.1a; excludes other modalities and targeting strategies, drug-response and reporter readouts, all quantitative panels.",
+  "omitted_claims": {},
+  "primary_material_review": "Publisher article Results and Fig.1a visually read by agent; notes are not primary text."
+}

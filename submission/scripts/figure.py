@@ -38,13 +38,19 @@ def wrap_text(text, width, pt):
     lines = []
     for paragraph in str(text).split("\n"):
         line = ""
-        for char in paragraph:
-            if line and text_width(line + char, pt) > width:
+        # Keep Latin/scientific words intact; CJK permits character boundaries.
+        # An overlong token remains intact and is rejected by layout validation.
+        tokens = re.findall(r"[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]|[^\s\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]+|[^\S\n]+", paragraph)
+        for token in tokens:
+            if token.isspace():
+                line += token if line else ""
+                continue
+            if line.strip() and text_width(line + token, pt) > width:
                 lines.append(line.rstrip())
-                line = char.lstrip()
+                line = token
             else:
-                line += char
-        lines.append(line)
+                line += token
+        lines.append(line.rstrip())
     return lines or [""]
 
 
@@ -314,6 +320,8 @@ def validate(spec, base):
             errors.append(f"{ident}: invalid font size")
             continue
         lines = wrap_text(node.get("display_label", node["label"]), max(1, node["w"] - 4), font_pt)
+        if any(text_width(line, font_pt) > max(1, node["w"] - 4) for line in lines):
+            errors.append(f"{ident}: unbroken label token exceeds node width; enlarge the node or use an approved shorter label")
         if len(lines) * font_pt * 25.4 / 72 * 1.2 > node["h"] - 3:
             errors.append(f"{ident}: text likely overflows; increase node dimensions or shorten/wrap labels")
         node["_lines"] = lines

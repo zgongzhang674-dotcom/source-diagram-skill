@@ -1,0 +1,7 @@
+SOURCE: Yao, Tycko, Oh et al., Nature Methods 21, 723-734 (2024), doi:10.1038/s41592-024-02216-7. Article and Fig. 1a inspected in the publisher's browser page on 2026-12-11. These are curator paraphrases, not verbatim primary text.
+SCOPE: Redraw only the CRISPRi branch and common pooled-screen workflow from Fig. 1a. Other perturbation strategies, targeting-design alternatives and quantitative panels are outside this comparison.
+MECHANISM: CRISPRi uses a nuclease-inactive Cas9 fused with KRAB for repression of transcription. Source: Results, paragraph immediately following Fig. 1, plus Fig. 1a strategy panel.
+DELIVERY: The illustrated screen introduces guides using lentiviral delivery with low infection multiplicity, then assesses phenotypes. Source: same Results paragraph and Fig. 1a workflow strip.
+READOUT: Guide sequences are read out and their relative abundance changes analyzed; individual guide effects are subsequently validated in the illustrated workflow. Source: Fig. 1a workflow strip; Results paragraph supports sequencing and abundance comparison.
+PHENOTYPES: Fig. 1a includes growth, drug response, antibody-based protein sorting, reporter-based protein sorting, and RNA-level sorting (FlowFISH). This redraw displays growth, antibody-based protein sorting and FlowFISH only.
+CAUTIONS: The repression bar denotes inhibition, workflow arrows denote sequence, and the three phenotype panels are alternatives, not consecutive stages. No measured curves, effect sizes, time points or concentrations are supplied here.

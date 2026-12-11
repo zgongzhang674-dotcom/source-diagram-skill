@@ -7,6 +7,7 @@ description: Generate and edit scientific mechanism, workflow and concept diagra
 
 从实际材料建立实体与关系清单，用可编辑对象表达，再渲染检查。
 科学正确性、编辑保真度和导出成功分别判断；其中一项通过不能代替另外两项。
+图稿还必须有合适的视觉表达。规则方框、均匀间距和零碰撞本身不等于论文图。
 
 ## 先判断任务与环境
 
@@ -39,13 +40,42 @@ python -B "$SKILL_DIR/scripts/inspect_source.py" /input --out /app/work/inventor
    `subject → predicate → object` 三元组，每项绑定具体来源位置。
    单独审阅此清单：方向、正负作用、时序与因果是否混淆，材料是否真的支持该关系。
    否定、条件、物种/区室限制及冲突要保留。无法判定就明确标注不确定，不补造实体。
+   同时建立 [覆盖清单](references/source-coverage.md)，逐项列出任务必须表达的实体、关系、
+   条件与编辑要求。交付前反向检查遗漏；只验证已画出的边会漏掉“整条关系未画”的错误。
 3. 参考已有作品只借鉴布局、层次和视觉组织，不移入其科学事实。
    有复杂机制时读 [科学关系与审阅](references/scientific-review.md)；方法来源见
    [调研与复用记录](references/prior-art.md)。本包无需运行时联网查图。
 
+## 先设计视觉叙事，再选择实现
+
+新建图稿先读 [论文图稿的构图与图元](references/visual-design.md)。保存简短的
+`design-brief.json`：读者需要理解的一句话、总览/细节分面、每类实体的图形表达、
+主阅读方向、颜色含义、最终物理尺寸与字号。依据实际内容选择构图，避免所有对象都画成方框。
+
+**生物实验与成像流程：**优先组合有科学含义的矢量图元，文字与箭头独立绘制。
+本包提供四个来自 Bioicons 的 CC0 图元以及来源/哈希清单；看过预览再决定适不适合
+当前材料。`scripts/scene.py` 支持有命名图层的组合、资产 ID/引用隔离、独立文字与箭头。
+资产不能证明科学关系，也不能因为库里有某个图元就给研究添加它。
+
+**网络与算法结构：**用张量堆叠、尺度变化、模块展开和实际输入/输出表达数据流。
+把总览中的关键模块在另一个面板展开；放大指引使用无箭头虚线，避免与数据流混淆。
+有源图像时使用真实对应材料；没有时只画明确标注的示意，不伪造显微图、激活图或性能结果。
+
+两个可运行的构图示例位于 `examples/build_visual_examples.py`，来源明确标为合成：
+
+```bash
+python -B "$SKILL_DIR/examples/build_visual_examples.py" --out /app/work/visual-examples
+```
+
+按当前材料新写构图脚本；不要直接把示例改个标题就当作正式案例答案。将独立建立的
+`sources/evidence/claims` 传给 `Scene.save`，它核验来源版本、证据定位以及箭头与声明的
+方向/类型一致性；不会替代科学审阅。最终同时保留 SVG 和生成脚本。
+复杂图中的包含关系可用 `Scene.contains` 绑定真实嵌套分组，数值/单位用 `Scene.table_text`
+直接读取表格；接口及边界见 [覆盖清单](references/source-coverage.md)。
+
 ## 按任务选择实现
 
-**新建流程或机制图：**读 [图稿接口](references/diagram-spec.md)，先确认关系清单，
+**简单关系图或快速结构草稿：**读 [图稿接口](references/diagram-spec.md)，先确认关系清单，
 再创建 `diagram.json`。`claims` 保存来源关系；边引用 claim，程序据此派生方向和类型。
 显式提供的边若与 claim 不同会失败。表格值、单位、分类由数据绑定读取，避免手抄。
 图中实体、箭头、区室、图例与文字保留为独立 SVG 对象。
@@ -55,9 +85,9 @@ python -B "$SKILL_DIR/scripts/figure.py" validate --spec /app/work/diagram.json 
 python -B "$SKILL_DIR/scripts/figure.py" build --spec /app/work/diagram.json --out /app/output --formats pdf,png
 ```
 
-助手负责读取科学含义；脚本负责绑定一致性和重复机械工作。复杂的组织结构、示意比例、
-特殊数学排版可直接编写分层 SVG，或调用实际可用的矢量工具；保留同样的来源清单与对象映射，
-用 `export_figure.py` 导出并审阅。不要为了适配矩形模板改变科学内容。
+这是简化的节点/关系渲染器，不能作为所有科研图的默认样式。复杂机制、组织结构与
+空间过程优先用 `scene.py`、直接分层 SVG 或实际可用的矢量工具。保留同样的来源清单
+与对象映射，用 `export_figure.py` 导出并审阅。不要为了适配矩形模板改变科学内容。
 
 **编辑已有图：**读 [保留原图的编辑](references/editing.md)。从原 SVG 的真实对象修改，
 先看原图再定位，保存原始副本和哈希。按稳定 id 或唯一 XML selector 应用最小补丁，
@@ -72,13 +102,17 @@ python -B "$SKILL_DIR/scripts/edit_svg.py" --source /input/original.svg --patch 
 
 ## 渲染、复核、有限迭代
 
-- 程序复用 AutoIllustrate 的几何检查库；查看 `validation.json` 的碰撞、路线、标签、
+- `figure.py` 复用 AutoIllustrate 的几何检查库；查看 `validation.json` 的碰撞、路线、标签、
   图例和留白报告。修复错误；警告逐项结合真实预览判断，记录接受理由。不要删检查来通关。
+  `scene.py` /自由 SVG 的复杂路径不受该矩形几何检查完整覆盖，必须看真实渲染。
 - 打开实际 SVG/PNG 与 PDF 渲染，按目标印刷尺寸和放大局部各看一次。
   核对箭头端点、区室、文字和图例，并将图中关系逐一对回原材料。
   对编辑任务并排比较原图与新图，留意祖先变换/CSS 导致的间接变化。
 - 把**科学审阅**和**版面审阅**分两次进行：先忽略美观检查事实，再看层次、间距、
   线宽和小尺寸可读性。外观评分不能覆盖科学错误。
+- 视觉验收还要判断：图元是否准确表达实体，主次是否清楚，总览和细节是否一致，
+  箭头能否连续追踪，图例是否挤压，最终尺寸的文字是否可读。与适用的优秀图稿作定性对照。
+  有明显差距时记录并修正，不把“文件已生成/机械检查通过”写成“论文级质量已通过”。
 - 先保存第一份真实可编辑草稿和部分结果，再做最多两轮针对问题的改进；
   无新增问题就停止。Playground 有 900 秒、64 次模型请求上限，建议最后 120 秒用于
   导出与结果核验；不要把预算耗在无界美化、安装重型模型或重复查看无关材料上。

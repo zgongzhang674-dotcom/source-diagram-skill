@@ -1,0 +1,10 @@
+SYNTHETIC DESIGN FIXTURES. These examples are not experiments, observations, or a published method.
+BIO1: Organoids are expanded in culture, then distributed into a 96-well plate.
+BIO2: The plate contains reference and perturbation conditions; imaging follows treatment. No dose or duration is specified.
+BIO3: Images are segmented into object masks. Object area, boundary shape and object count are readouts; no measured values or treatment effects are available.
+BIO4: The acquisition detail depicts three fluorescence channels and their overlay as diagrammatic representations, not microscope images. The same field is shown in each channel to explain registration.
+BIO5: Reference and perturbation are paired by the experimental design. This fixture does not assert that either condition changes organoid morphology.
+NET1: A synthetic image is encoded at three spatial scales in sequence: encoder 1, encoder 2, encoder 3.
+NET2: Features from all three scales are resized to the same grid, concatenated, and mixed by a convolution to obtain fused features.
+NET3: A segmentation head maps fused features to a synthetic output mask. This fixture contains no accuracy claim or experimental result.
+NET4: The enlarged fusion panel expands the fusion stage in the overview, with three inputs, alignment, concatenation and convolution in that order. Feature stacks are symbolic, not actual learned activations.

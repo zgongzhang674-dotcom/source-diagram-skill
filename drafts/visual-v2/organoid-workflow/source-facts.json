@@ -1,0 +1,105 @@
+{
+  "sources": [
+    {
+      "id": "brief",
+      "path": "source.txt",
+      "sha256": "99d43f42a17ea2988240b7c7569d92f1a1b65296ceeed204840a48c63f3b6854",
+      "version": "synthetic visual fixture v2"
+    }
+  ],
+  "fixture": "synthetic; no experimental observations or performance results",
+  "evidence": [
+    {
+      "id": "line-2",
+      "source": "brief",
+      "locator": {
+        "kind": "lines",
+        "start": 2
+      },
+      "excerpt": "BIO1: Organoids are expanded in culture, then distributed into a 96-well plate."
+    },
+    {
+      "id": "line-3",
+      "source": "brief",
+      "locator": {
+        "kind": "lines",
+        "start": 3
+      },
+      "excerpt": "BIO2: The plate contains reference and perturbation conditions; imaging follows treatment. No dose or duration is specified."
+    },
+    {
+      "id": "line-4",
+      "source": "brief",
+      "locator": {
+        "kind": "lines",
+        "start": 4
+      },
+      "excerpt": "BIO3: Images are segmented into object masks. Object area, boundary shape and object count are readouts; no measured values or treatment effects are available."
+    },
+    {
+      "id": "line-5",
+      "source": "brief",
+      "locator": {
+        "kind": "lines",
+        "start": 5
+      },
+      "excerpt": "BIO4: The acquisition detail depicts three fluorescence channels and their overlay as diagrammatic representations, not microscope images. The same field is shown in each channel to explain registration."
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-culture-to-plate",
+      "subject": "culture",
+      "predicate": "flow",
+      "object": "plate",
+      "evidence": [
+        "line-2"
+      ]
+    },
+    {
+      "id": "claim-plate-to-imager",
+      "subject": "plate",
+      "predicate": "flow",
+      "object": "microscope",
+      "evidence": [
+        "line-3"
+      ]
+    },
+    {
+      "id": "claim-imager-to-field",
+      "subject": "microscope",
+      "predicate": "flow",
+      "object": "field",
+      "evidence": [
+        "line-3"
+      ]
+    },
+    {
+      "id": "claim-image-to-mask",
+      "subject": "field",
+      "predicate": "flow",
+      "object": "mask",
+      "evidence": [
+        "line-4"
+      ]
+    },
+    {
+      "id": "claim-mask-to-features",
+      "subject": "mask",
+      "predicate": "flow",
+      "object": "feature-table",
+      "evidence": [
+        "line-4"
+      ]
+    },
+    {
+      "id": "claim-channels-to-overlay",
+      "subject": "registered-channels",
+      "predicate": "flow",
+      "object": "combined",
+      "evidence": [
+        "line-5"
+      ]
+    }
+  ]
+}

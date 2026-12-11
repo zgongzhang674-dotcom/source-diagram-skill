@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "name": "repeated_vector_assets_are_isolated",
+      "status": "passed",
+      "unique_ids": 419,
+      "resolved_internal_references": 13,
+      "raster_images": 0
+    },
+    {
+      "name": "omitted_required_relation_rejected",
+      "status": "passed",
+      "observed_rejection": "Source claims were not drawn: required-extra"
+    },
+    {
+      "name": "omitted_required_entity_rejected",
+      "status": "passed",
+      "observed_rejection": "Source entity was not drawn: required-unrendered-entity"
+    },
+    {
+      "name": "independent_claim_catches_changed_endpoint",
+      "status": "passed",
+      "observed_rejection": "Claim disagrees with connector: input-e1"
+    },
+    {
+      "name": "stale_source_rejected",
+      "status": "passed",
+      "observed_rejection": "Source evidence failed: Source brief: SHA256 differs from the pinned input; Evidence line-7: line range outside source; Evidence line-8: line range outside source; Evidence line-9: line range outside source; Evidence line-10: line range outside source"
+    },
+    {
+      "name": "organoid-workflow_pdf",
+      "status": "passed",
+      "text_spans": 65,
+      "min_font_pt": 6.38,
+      "text_collisions": [],
+      "embedded_rasters": 0,
+      "width_mm": 180.0
+    },
+    {
+      "name": "multiscale-network_pdf",
+      "status": "passed",
+      "text_spans": 57,
+      "min_font_pt": 6.38,
+      "text_collisions": [],
+      "embedded_rasters": 0,
+      "width_mm": 180.0
+    },
+    {
+      "name": "paper-redraw_pdf",
+      "status": "passed",
+      "text_spans": 100,
+      "min_font_pt": 6.8,
+      "text_collisions": [],
+      "embedded_rasters": 0,
+      "width_mm": 180.0
+    },
+    {
+      "name": "scoped_edit_preserves_vector_assets",
+      "status": "passed",
+      "original_bytes_preserved": true,
+      "asset_groups_unchanged": 6
+    }
+  ],
+  "aesthetic_grade": null,
+  "scope": "Technical checks only. Actual visual observations are recorded separately in reports/VISUAL_REVISION_V2.md."
+}

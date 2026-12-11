@@ -1,6 +1,6 @@
 # 依赖、物理尺寸与真实导出
 
-版本：Source Diagram 0.1.0，2026-12-11。标准库代码要求 Python 3.10+。
+版本：Source Diagram 0.2.0，2026-12-11。标准库代码要求 Python 3.10+。
 本地验证环境是 Ubuntu 24.04 / Python 3.12.3；这些版本不是对平台环境的假设。
 
 先用 `inspect_source.py --probe` 发现真实能力，再选择已经可用的导出工具。
