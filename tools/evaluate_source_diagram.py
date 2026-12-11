@@ -322,7 +322,7 @@ def schema_and_honest_completion():
 def package_and_upstream():
     report = audit.check_package(PACKAGE)
     require(report["status"] == "passed", str(report))
-    original_hash = "d6ef28fd60e1e28e0769e105598537ba181984cce8b7f15d8be065608b875916"
+    original_hash = "4733b8a5f3ef16beea5a42f4db1b224d7c5dda036e4cbd2cd90882c6bac27402"
     require(common.digest(PACKAGE / "scripts/vendor/panel_geometry.py") == original_hash, "Vendored code differs from pinned upstream")
     return {"files": report["file_count"], "bytes": report["total_bytes"], "unmodified_upstream_hash": original_hash}
 

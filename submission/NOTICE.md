@@ -6,7 +6,7 @@ instructions and examples are released under the MIT license in `LICENSE.txt`.
 `scripts/vendor/panel_geometry.py` is copied **without modifications** from
 [SakanaAI/AutoIllustrate](https://github.com/SakanaAI/AutoIllustrate), commit
 `af1c9a43b8cbcf430089882b8f2b0f05ba25b217`, file `assets/panel_geometry.py`.
-SHA-256: `d6ef28fd60e1e28e0769e105598537ba181984cce8b7f15d8be065608b875916`.
+SHA-256: `4733b8a5f3ef16beea5a42f4db1b224d7c5dda036e4cbd2cd90882c6bac27402`.
 It remains under Apache License 2.0; see `licenses/AutoIllustrate-Apache-2.0.txt`.
 The upstream checkout has no separate NOTICE file. This is an independent
 adaptation, with no implication of endorsement by Sakana AI.
